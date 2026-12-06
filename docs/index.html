@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Digest — 2026-12-05</title>
+  <title>AI Digest — 2026-12-06</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -327,67 +327,51 @@
   <div class="masthead">
     <p class="masthead-kicker">Daily AI Intelligence</p>
     <h1 class="masthead-title">AI Digest</h1>
-    <p class="masthead-date">Saturday, 05 December 2026</p>
+    <p class="masthead-date">Sunday, 06 December 2026</p>
   </div>
-  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#tool-updates">Tool Updates</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
+  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#tool-updates">Tool Updates</a><a href="#github-trending">GitHub Trending</a></nav>
   <div class="wrapper">
     <div class="tldr-block">
       <span class="tldr-label">TL;DR</span>
-      <p>US agencies and major AI labs urged a faster move to post-quantum cryptography after warnings that AI is accelerating attacks on some deployed schemes. Experts say nothing is breakable today, but Bitcoin fell below $50k on the news. Meanwhile, Claude Code shipped v2.1.337 with plugin install from git addresses and many fixes.</p>
+      <p>OpenAI and Anthropic say they found weaknesses in some of the cryptography that protects the internet. They say it isn&#39;t an immediate threat, and governments are urging a faster move to post-quantum cryptography. Codex pushed a run of alpha builds with no release notes, and there&#39;s little else on AI coding workflows today.</p>
     </div>
     <section class="section" id="general-ai-developments">
   <div class="section-header">
     <span class="section-number">01</span>
     <h2 class="section-title">General AI Developments</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html" target="_blank" rel="noopener">Bitcoin drops below $50k on fears AI will crack its encryption</a></div><div class="entry-body">The NSA warned that AI advances in solving hard math problems could affect some cryptographic systems, while saying there is no &quot;immediate and widespread threat.&quot; Relevant to you: any AI-generated code that hardcodes RSA/ECC choices may need a migration plan.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/" target="_blank" rel="noopener">Anthropic joins OpenAI and MAI to shows its Pretraining Curve.</a></div><div class="entry-body">Anthropic published its pretraining-loss curve, noting that Sonnet 3.5 through 3.7 had near-identical pretraining loss but capability scores rose 130 → 133 → 140 via post-training. Also covers Qwen4-35B-A3B (Apache 2.0, 3B active parameters, 1M context), which is reported at about 6x lower cost per task than Qwen3.8-27B.</div></div>
-</section>
-<section class="section" id="engineering-ai-workflows">
-  <div class="section-header">
-    <span class="section-number">02</span>
-    <h2 class="section-title">Engineering &amp; AI Workflows</h2>
-  </div>
-  <div class="entry"><div class="entry-source"><a href="https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/" target="_blank" rel="noopener">Deep Dive on Grok Bot 1.0 — Lauren Tan &amp; Matt Palmer, SpaceXSI</a></div><div class="entry-body">The team merged about 11,000 PRs in a month, with under a fifth going to new features, and tracks revert rate alongside volume. It also covers making skills restate the task before acting and grading skills with blind comparisons and rubrics, which are useful review patterns.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" target="_blank" rel="noopener">Intellectual Debt After Generative AI</a></div><div class="entry-body">Extends &quot;technical debt&quot; to &quot;intellectual debt&quot; and cites an MIT Media Lab study (54 participants) finding weaker recall and ownership of AI-assisted work. It&#39;s a useful caution for reviewers who steer code they didn&#39;t write.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://www.harvardmagazine.com/ai/ai-legal-responsibility" target="_blank" rel="noopener">Who is accountable for the acts of AI systems?</a></div><div class="entry-body">Harvard&#39;s Berkman Klein Center proposes a &quot;canine&quot; liability framework, noting that no human can easily reconstruct decisions across chains of subagents. It&#39;s a reminder to keep audit trails for agentic workflows.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://an.dywa.ng/ecc.html" target="_blank" rel="noopener">Did AI rediscover a cryptographic attack NSA had known since 2015?</a></div><div class="entry-body">Speculative blog theory, so treat as unconfirmed. The practical takeaway is to audit AI-written code for 256-bit elliptic-curve defaults.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank" rel="noopener">Quoting Joint statement from OpenAI and Anthropic</a></div><div class="entry-body">Researchers at both labs separately found weaknesses in some internet cryptography while testing unreleased models. They say NIST&#39;s post-quantum standards are unaffected and the public faces no immediate threat, and they back the push to migrate.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/" target="_blank" rel="noopener">Google rushed to swap Chrome P-256 key 11 days before NSA AI crypto warning</a></div><div class="entry-body">Chrome added hybrid ML-DSA-44 + P-256 signature verification for its remote config seeds and a way to permanently distrust the old key. The author is explicit that nothing directly ties the change to the NSA warning, but the timing and the rapid backporting were unusual.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key" target="_blank" rel="noopener">Plato&#39;s Key-a rotation and a global scale let an LLM use other&#39;s representations</a></div><div class="entry-body">A closed-form rotation plus one global scale lets one LLM use another&#39;s hidden-state &quot;keys&quot; for factual recall, with 41% median transfer accuracy across 12 models. It also recovered 18% of facts a model stores but fails to recall, which is research-stage but interesting for interpretability.</div></div>
 </section>
 <section class="section" id="tool-updates">
   <div class="section-header">
-    <span class="section-number">03</span>
+    <span class="section-number">02</span>
     <h2 class="section-title">Tool Updates</h2>
   </div>
-  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank" rel="noopener">v2.1.337</a><span class="tool-tag">v2.1.337</span></div><div class="tool-desc">Claude Code adds <code>/plugin install &lt;git address&gt;</code> and &quot;Run in background&quot; for skills, and exposes <code>built_in</code> on MCP server details passed to hooks. Fixes include losing git branch/status after compaction, worktree/subagent path refusals, and a <code>--allowedTools</code> launch failure that was a regression in 2.1.333.</div></div>
-<div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.17" target="_blank" rel="noopener">rust-v0.176.0-alpha.17</a><span class="tool-tag">v0.176.0</span></div><div class="tool-desc">Codex alpha builds 0.176.0-alpha.13 through alpha.17 shipped with no release notes.</div></div>
-</section>
-<section class="section" id="token-saving-techniques">
-  <div class="section-header">
-    <span class="section-number">04</span>
-    <h2 class="section-title">Token Saving Techniques</h2>
-  </div>
-  <div class="entry"><div class="entry-source"><a href="https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/" target="_blank" rel="noopener">Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt</a></div><div class="entry-body">Cheaper tokens can still mean costlier agent runs, since turn count and context reuse drive the real bill. They also launched Tokedex, an open-source router that sends requests to the lowest-cost model above a benchmark quality floor.</div></div>
+  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25" target="_blank" rel="noopener">0.176.0-alpha.25</a></div><div class="tool-desc">Codex shipped a run of Rust alpha builds (alpha.21 through alpha.24 are the others) with no release notes, so there&#39;s nothing to act on yet.</div></div>
+<div class="tool-entry"><div class="tool-name"><a href="https://simonwillison.net/2026/Dec/5/datasette-llm/" target="_blank" rel="noopener">datasette-llm 0.2a0</a></div><div class="tool-desc">Adds a <code>datasette llm</code> sub-command exposing the standard LLM commands, so API keys can be set even when LLM isn&#39;t on your PATH (e.g. Homebrew or <code>uv tool install</code> setups).</div></div>
 </section>
 <section class="section" id="github-trending">
   <div class="section-header">
-    <span class="section-number">05</span>
+    <span class="section-number">03</span>
     <h2 class="section-title">GitHub Trending</h2>
   </div>
-  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">Infisical/infisical</a></strong> ★31,580 · +66/day — Open-source platform for managing secrets, certificates, and access, now including AI agents.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/jundot/omlx" target="_blank" rel="noopener">jundot/omlx</a></strong> ★24,307 · +75/day — LLM inference server for Apple Silicon with continuous batching and SSD caching, run from the menu bar.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></strong> ★80,958 · +175/day — Local UI to run and train LLMs and diffusion models across GGUF and MLX formats.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></strong> ★339,982 · +694/day · day 20 — A collection of agent skills pulled from the author&#39;s own .agents directory.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener">bitcoin/bitcoin</a></strong> ★91,162 · +49/day — Bitcoin Core integration/staging tree, in focus amid the cryptography worries.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a></strong> ★51,415 · +787/day — Inference engine with one-click install for running large models on consumer Intel, AMD, Nvidia, and Apple hardware.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">ggml-org/llama.cpp</a></strong> ★137,389 · +169/day · day 3 — LLM inference in C/C++.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">cursor/plugins</a></strong> ★21,770 · +276/day · day 22 — Cursor plugin specification and official plugins.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></strong> ★17,654 · +231/day — Open standard for generative UI.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Alishahryar1/free-claude-code" target="_blank" rel="noopener">Alishahryar1/free-claude-code</a></strong> ★76,852 · +388/day · day 4 — Lets you use Claude Code and other coding harnesses with free token allotments from terminal, IDE, or browser.</div></div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a></strong> ★52,563 · +1,171/day · day 2 — Inference engine for running large AI models on consumer Intel, AMD, Nvidia and Apple hardware with one-click install.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener">bitcoin/bitcoin</a></strong> ★91,419 · +276/day · day 2 — Bitcoin Core integration/staging tree.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">andrewyng/openworker</a></strong> ★21,045 · +423/day — Andrew Ng&#39;s Python project that looks agent-oriented, though no description was provided.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/jundot/omlx" target="_blank" rel="noopener">jundot/omlx</a></strong> ★24,598 · +307/day · day 2 — LLM inference server for Apple Silicon with continuous batching and SSD caching, managed from the macOS menu bar.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">Infisical/infisical</a></strong> ★32,256 · +702/day · day 2 — Open-source platform for managing secrets, certificates and access, now also covering AI agents.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></strong> ★61,162 · +405/day · ▲1.7x · day 5 — Gives coding agents access to Chrome DevTools via MCP.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">debpalash/VoiceStudio</a></strong> ★123,781 · +756/day · day 16 — Fully local, open-source ElevenLabs alternative for voice cloning, dubbing, transcription and audiobooks in 646 languages.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a></strong> ★6,581 · +2,810/day — Agent skill that turns a process or problem into a folder-structure workspace for agents, or restructures an existing folder that way.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></strong> ★81,415 · +476/day · day 2 — Local UI for running and training LLMs and diffusion models, supporting GGUF, MLX and many recent open models.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></strong> ★18,691 · +1,055/day · day 2 — Open standard for generative UI.</div></div>
 </section>
     <footer>
       <div class="footer-left">AI Digest &middot; Daily Briefing</div>
       <div class="footer-right">
-        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0619</span>
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0362</span>
       </div>
     </footer>
   </div>
