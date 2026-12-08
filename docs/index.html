@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Digest — 2026-12-07</title>
+  <title>AI Digest — 2026-12-08</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -327,64 +327,65 @@
   <div class="masthead">
     <p class="masthead-kicker">Daily AI Intelligence</p>
     <h1 class="masthead-title">AI Digest</h1>
-    <p class="masthead-date">Monday, 07 December 2026</p>
+    <p class="masthead-date">Tuesday, 08 December 2026</p>
   </div>
   <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#tool-updates">Tool Updates</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
   <div class="wrapper">
     <div class="tldr-block">
       <span class="tldr-label">TL;DR</span>
-      <p>Claude-generated UIs have recognisable &quot;tells&quot; (monospace eyebrows, leaked prompt context in copy). A pasteable audit gist now exists to catch them. A honeypot study found that most traffic to exposed LLM servers is probing, not jailbreaking, so lock down any self-hosted endpoints. Separately, reports say the NSA is weighing limits on AI-powered cryptography work.</p>
+      <p>A new study found that simply letting a coding agent run with no skill file often beat elaborate optimizers, and a local-model test with Qwen4 shows cheaper models can plan well but need more correction on implementation. Claude Code v2.1.339 warns that auto mode&#39;s built-in safety check is ending, which may affect hooks that edit tool input. Separately, labs reportedly found cryptographic weaknesses with unreleased models, prompting browser changes to P-256 trust.</p>
     </div>
     <section class="section" id="general-ai-developments">
   <div class="section-header">
     <span class="section-number">01</span>
     <h2 class="section-title">General AI Developments</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" target="_blank" rel="noopener">NSA weighing restrictions on AI-powered cryptography work</a></div><div class="entry-body">Reuters reports the NSA is considering limits on AI-driven crypto research, which matters because recent AI-found algorithmic results have raised concerns about attacks on deployed cryptography. Only the headline was available, so details are thin.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" target="_blank" rel="noopener">What AI math is like: a look into the sub-n-log-n multiplication algorithm</a></div><div class="entry-body">Vitalik Buterin walks through one of several recent AI-found algorithmic results. He notes most are &quot;galactic&quot;, with asymptotic gains but impractical constants, though a rumoured elliptic-curve attack is what people fear most.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/" target="_blank" rel="noopener">Top 100 Papers of 2026 and NeurIPS 2026 field report</a></div><div class="entry-body">Anthropic and OpenAI reportedly confirmed that unreleased models found weaknesses in the mathematical foundations of existing cryptosystems, and Chrome and Edge plan to stop trusting ECDSA P-256 CA chains in March 2027. The attack cost is disputed and the browser plans are not officially linked to the disclosures, so treat the details as developing.</div></div>
 </section>
 <section class="section" id="engineering-ai-workflows">
   <div class="section-header">
     <span class="section-number">02</span>
     <h2 class="section-title">Engineering &amp; AI Workflows</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" rel="noopener">LLM UI smells and how to avoid them</a></div><div class="entry-body">Catalogues recurring AI-generated UI tells (monospace eyebrows, glassmorphism, glowing orbs) and traces them to distributional convergence and RLHF rewarding flashiness. It also flags &quot;context leakage&quot;, where prompt details such as &quot;processed locally in your browser&quot; end up in user-facing copy. The gist is designed to be pasted into an agent as an audit pass.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://vectoral.com/blog/llm-honeypot-network" target="_blank" rel="noopener">Learnings from running an LLM honeypot network</a></div><div class="entry-body">Decoy LiteLLM, vLLM and Ollama servers drew 426,832 requests from 11,312 IPs in four weeks. About 6% of IPs ever asked for generation, 7.5% of requests hunted for secrets such as <code>.env</code> files, and 2,161 probed for internal MCP servers. If you or your agents deploy self-hosted inference, don&#39;t expose it, and keep secrets out of reachable paths.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.08318" target="_blank" rel="noopener">Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents</a></div><div class="entry-body">In 375 runs, an agent with no skill passed 97% of tests, simple rewriters 83–93%, and agentic optimizers only 53%. Optimizers also removed an inserted wrong rule in at most 50% of affected runs (rewriters: 95%), so try no skill first, then a simple rewrite, before elaborate skill tuning.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener">Local LLM Development is here?</a></div><div class="entry-body">A single-task comparison found Qwen4 35B-A3B produced a plan almost as good as GPT&#39;s, but it missed some security items and needed much more correction during implementation. It is anecdotal, but it highlights that review effort, not generation speed, is the hidden cost of cheaper models.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener">A web app for running live transcription through Cohere Transcribe 2</a></div><div class="entry-body">Simon Willison drove a Claude Code Remote Control session from his phone, and Claude Opus 5.5 worked out a pause-detection approach to get live transcription from models that don&#39;t support it. It&#39;s a practical example of steering an agent remotely with a preview over Tailscale.</div></div>
 </section>
 <section class="section" id="tool-updates">
   <div class="section-header">
     <span class="section-number">03</span>
     <h2 class="section-title">Tool Updates</h2>
   </div>
-  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.34" target="_blank" rel="noopener">rust-v0.176.0-alpha.34</a><span class="tool-tag">v0.176.0</span></div><div class="tool-desc">Newest Codex 0.176.0 alpha, published without release notes. Alphas 33, 32, 31 and 30 also shipped with no notes.</div></div>
+  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener">v2.1.339</a><span class="tool-tag">v2.1.339</span></div><div class="tool-desc">Claude Code warns that auto mode&#39;s built-in safety check is ending, with a separate warning for hooks that edit tool input, so audit those hooks. It also adds Haiku 5.5 on Bedrock, Vertex and Foundry, adds Remote Control, /background and /fork to Code Mode, and fixes a double-counted first message after a pause and /btw re-paying for the whole conversation.</div></div>
+<div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.42" target="_blank" rel="noopener">rust-v0.176.0-alpha.42</a><span class="tool-tag">v0.176.0</span></div><div class="tool-desc">Codex shipped a run of alpha builds (alpha.38 through alpha.41 also appeared) with no release notes.</div></div>
 </section>
 <section class="section" id="token-saving-techniques">
   <div class="section-header">
     <span class="section-number">04</span>
     <h2 class="section-title">Token Saving Techniques</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.06444" target="_blank" rel="noopener">When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse</a></div><div class="entry-body">Latent reasoning can cut chain-of-thought cost, and compression with a per-latent loss ran up to 3.2x faster than CoT at 99% accuracy on four-step problems. Without that loss the latents collapse. The study is small-scale (GPT-2, synthetic arithmetic), so treat it as directional.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.08325" target="_blank" rel="noopener">prompt2adapter: From a Task Description to a System 1.5 Adapter</a></div><div class="entry-body">Task-specific LoRA adapters trained from four examples came within 1.5–2.5 points of a reasoning model on toxic-comment classification while using 2 output tokens instead of 543. It&#39;s a cost lever for repetitive classification subtasks.</div></div>
 </section>
 <section class="section" id="github-trending">
   <div class="section-header">
     <span class="section-number">05</span>
     <h2 class="section-title">GitHub Trending</h2>
   </div>
-  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a></strong> ★7,944 · +1,292/day · day 2 — Agent skill that turns a process or problem into a folder-structure workspace for agents, or restructures an existing folder.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a></strong> ★55,482 · +2,847/day · day 3 — Inference engine with one-click install for running large models on consumer Intel, AMD, Nvidia and Apple hardware.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener">bitcoin/bitcoin</a></strong> ★91,972 · +573/day · day 3 — Bitcoin Core integration/staging tree.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></strong> ★20,040 · +1,306/day · day 3 — Open standard for generative UI.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">Infisical/infisical</a></strong> ★32,855 · +582/day · day 3 — Open-source platform for managing secrets, certificates and access, now including AI agents.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a></strong> ★3,786 · +304/day — Local inference engine optimised for NVIDIA Blackwell.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a></strong> ★11,017 · +1,026/day — Inference engine that spreads models across GPU, RAM and SSD so they run on everyday machines.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></strong> ★81,915 · +483/day · day 3 — Local UI for running and training LLMs and diffusion models, with GGUF and MLX support.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/jundot/omlx" target="_blank" rel="noopener">jundot/omlx</a></strong> ★24,914 · +305/day · day 3 — Apple Silicon LLM inference server with continuous batching and SSD caching, managed from the menu bar.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/lukasz-madon/awesome-remote-job" target="_blank" rel="noopener">lukasz-madon/awesome-remote-job</a></strong> ★53,501 · +1,076/day — Curated list of remote jobs and resources.</div></div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></strong> ★62,040 · +400/day · ▲1.5x · day 7 — Gives coding agents access to Chrome DevTools via MCP.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/helm/helm" target="_blank" rel="noopener">helm/helm</a></strong> ★30,662 · +17/day — The Kubernetes package manager.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a></strong> ★9,679 · +1,704/day · day 3 — An agent skill that turns a process or problem into a folder-structured workspace for agents, or restructures an existing folder into one.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener">ruvnet/ruflo</a></strong> ★83,227 · +135/day · day 7 — An agent harness for multi-agent swarms and autonomous workflows with native Claude Code and Codex integration.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/prettier/prettier" target="_blank" rel="noopener">prettier/prettier</a></strong> ★52,557 · +17/day — An opinionated code formatter.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/fluxcd/flux2" target="_blank" rel="noopener">fluxcd/flux2</a></strong> ★8,616 · +5/day — A GitOps-based continuous delivery solution for Kubernetes.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">rohitg00/ai-engineering-from-scratch</a></strong> ★82,196 · +219/day · day 6 — A learning curriculum for building and shipping AI engineering projects.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></strong> ★21,226 · +1,182/day · day 4 — An open standard for generative UI.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/elastic/elasticsearch" target="_blank" rel="noopener">elastic/elasticsearch</a></strong> ★79,023 · +40/day — A distributed, RESTful search engine.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/nodejs/node" target="_blank" rel="noopener">nodejs/node</a></strong> ★123,681 · +79/day · ▲5.1x · day 4 — The Node.js JavaScript runtime.</div></div>
 </section>
     <footer>
       <div class="footer-left">AI Digest &middot; Daily Briefing</div>
       <div class="footer-right">
-        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0610</span>
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0571</span>
       </div>
     </footer>
   </div>
