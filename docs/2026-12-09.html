@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Digest — 2026-12-09</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0e0d;
+      --paper: #f5f1eb;
+      --warm-mid: #e8e0d4;
+      --rule: #c8bfb0;
+      --accent: #c0392b;
+      --accent-dim: #e8d5d3;
+      --muted: #7a7268;
+      --tag-bg: #0f0e0d;
+      --tag-fg: #f5f1eb;
+      --link: #1a4a6b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      border-bottom: 3px solid var(--ink);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 8px, transparent 8px, transparent 16px);
+      margin-bottom: 1.5rem;
+    }
+
+    .masthead-kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .masthead-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .masthead-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── NAV BAR ── */
+    .nav-bar {
+      border-bottom: 1px solid var(--rule);
+      padding: 0.6rem 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      text-align: center;
+      background: var(--warm-mid);
+    }
+
+    .nav-bar a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0 1rem;
+      border-right: 1px solid var(--rule);
+      transition: color 0.15s;
+    }
+    .nav-bar a:last-child { border-right: none; }
+    .nav-bar a:hover { color: var(--ink); }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── TL;DR ── */
+    .tldr-block {
+      margin: 2.5rem 0;
+      border: 1px solid var(--ink);
+      position: relative;
+    }
+
+    .tldr-label {
+      position: absolute;
+      top: -0.75rem;
+      left: 1.2rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.6rem;
+    }
+
+    .tldr-block p {
+      padding: 1.5rem 1.4rem 1.3rem;
+      font-size: 0.93rem;
+      font-style: italic;
+      color: var(--ink);
+      font-family: 'DM Serif Display', serif;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .tldr-block p strong {
+      font-style: normal;
+      font-weight: 400;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── ENTRY ── */
+    .entry {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .entry:last-child { border-bottom: none; }
+
+    .entry-source {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .entry-source a {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .entry-source a:hover { border-color: var(--link); }
+
+    .entry-body {
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: #1e1c1a;
+    }
+
+    .entry-body strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ── TOOL UPDATE ENTRIES ── */
+    .tool-entry {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tool-entry:last-child { border-bottom: none; }
+
+    .tool-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .tool-name a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .tool-name a:hover { border-color: var(--ink); }
+
+    .tool-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      padding: 0.1rem 0.4rem;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    .tool-tag.alpha { background: #6b4f1a; }
+    .tool-tag.minor { background: #2a5a3a; }
+
+    /* GitHub Trending [AI]/[Other] chip — leads the row rather than trailing it */
+    .tool-tag.repo-tag { margin-left: 0; margin-right: 0.5rem; }
+    .tool-tag.repo-tag.other { background: var(--muted); }
+
+    .tool-desc {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #1e1c1a;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 3px solid var(--ink);
+      padding: 1.2rem 0;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-left {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .footer-right {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .footer-archive {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .footer-archive:hover { border-color: var(--link); }
+
+    .cost-pill {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      background: var(--warm-mid);
+      border: 1px solid var(--rule);
+      padding: 0.1rem 0.5rem;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 1rem 0;
+      font-style: italic;
+    }
+
+    .section + .section { border-top: none; }
+
+    @media (max-width: 480px) {
+      .masthead-title { font-size: 2.4rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="masthead">
+    <p class="masthead-kicker">Daily AI Intelligence</p>
+    <h1 class="masthead-title">AI Digest</h1>
+    <p class="masthead-date">Wednesday, 09 December 2026</p>
+  </div>
+  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#tool-updates">Tool Updates</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
+  <div class="wrapper">
+    <div class="tldr-block">
+      <span class="tldr-label">TL;DR</span>
+      <p>Anthropic now bans using Claude to develop new methods for breaking widely used cryptography, amid government pressure on AI labs over cryptanalysis. Claude Code v2.1.340 shipped with many fixes, and new research shows cheap &quot;decision models&quot; can replace frontier LLMs for routing-style agent steps at a fraction of the cost. OpenRouter&#39;s State of AI report shows agents now drive 79% of tokens, so cost control matters more than ever.</p>
+    </div>
+    <section class="section" id="general-ai-developments">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">General AI Developments</h2>
+  </div>
+  <div class="entry"><div class="entry-source"><a href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener">State of AI, 2026</a></div><div class="entry-body">Agents now send 79% of OpenRouter tokens (up from 19%), and the average agentic request carries about 24× the tokens of a human one. Open-weight models handle 73–78% of tokens, but closed models still take nearly three-quarters of spend.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener">Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad</a></div><div class="entry-body">Documents the December timeline of NSA and lab moves after AI-assisted cryptanalysis findings. It argues the proposed restrictions would harm academic research, and notes that frontier models are already refusing some ordinary crypto work.</div></div>
+</section>
+<section class="section" id="engineering-ai-workflows">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Engineering &amp; AI Workflows</h2>
+  </div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11747" target="_blank" rel="noopener">IMPACT: Measuring Conditional Workflow Responses to Single-Span Model Substitution in Stateful LLM Agents</a></div><div class="entry-body">Across 88,080 live continuations on SWE-bench and others, swapping a smaller model into one agent step often leaves local output looking fine while final quality diverges. Savings don&#39;t reliably track outcomes, so test substitutions on real workflows before adopting them.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11774" target="_blank" rel="noopener">Agents in the Archive: Does an Agentic Loop Improve LLM Transcription and Extraction of Historical Print?</a></div><div class="entry-body">Self-checking loops helped only where a single call clearly failed, and otherwise cost 2–9× more with no significant gain. Model choice mattered more than workflow, so pilot a loop before paying for it.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11786" target="_blank" rel="noopener">Breadth or Depth? Toward Adaptive Search in Reflective Prompt Optimization</a></div><div class="entry-body">For automated prompt optimisation, independent revisions from the original prompt often match iterative editing. Carrying accumulated feedback forward matters more than inheriting the latest revision.</div></div>
+</section>
+<section class="section" id="tool-updates">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Tool Updates</h2>
+  </div>
+  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank" rel="noopener">v2.1.340</a><span class="tool-tag">v2.1.340</span></div><div class="tool-desc">Claude Code adds <code>lockedEffortLevel</code> in managed settings, Google sign-in for Vertex AI orgs, and gateway audit improvements. Many fixes include resumed-conversation message loss, hangs when git doesn&#39;t respond, auto mode refusing hook-modified actions, a plugin regression from 2.1.339, and MCP tools staying unavailable after slow server replies.</div></div>
+<div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0" target="_blank" rel="noopener">0.175.0</a></div><div class="tool-desc">Codex adds <code>codex exec --cloud</code> for scripted Cloud tasks and a worktree-wide <code>/diff</code>. It deprecates <code>-c</code>/<code>--config</code> and removes the legacy <code>codex cloud</code> and <code>codex apply</code> commands. Alpha builds 0.177.0-alpha.2, 0.177.0-alpha.1, 0.176.0-alpha.45 and 0.176.0-alpha.44 shipped without notes.</div></div>
+<div class="tool-entry"><div class="tool-name"><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener">Quoting Anthropic</a></div><div class="tool-desc">Anthropic&#39;s Usage Policy now prohibits using Claude to develop novel or improved methods of breaking widely used cryptography. Expect refusals on crypto-adjacent work in your agents.</div></div>
+</section>
+<section class="section" id="token-saving-techniques">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Token Saving Techniques</h2>
+  </div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11744" target="_blank" rel="noopener">Where Decisions End and Generation Begins: Discriminative Decision Primitives for Medical Agents</a></div><div class="entry-body">Routine agent choices such as tool routing or an evidence-sufficiency check can go to a scoring model instead of a generative LLM. It cost 228× less at 0.758 vs 0.790 accuracy, and a confidence-fallback loop cut API cost to 59% with little change in task success.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11784" target="_blank" rel="noopener">Interpretable Specifications for Sequential Refinement of LLM Output</a></div><div class="entry-body">A simple iterative refinement baseline stayed competitive at about a third of the cost of the heavy method. It suggests routing only low-quality first drafts to expensive refinement.</div></div>
+</section>
+<section class="section" id="github-trending">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">GitHub Trending</h2>
+  </div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></strong> ★62,761 · +577/day · ▲2.1x · day 8 — Chrome DevTools exposed to coding agents via MCP.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a></strong> ★14,330 · +1,585/day · day 3 — Open-source inference engine that spreads models across GPU, RAM and SSD so they run on ordinary Macs and PCs.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></strong> ★9,642 · +602/day · day 2 — Autonomous hacking agent for red-team work.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></strong> ★82,754 · +344/day · day 5 — Local UI for running and training LLMs and diffusion models.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a></strong> ★67,721 · +1,563/day — Agent memory system that learns over time.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener">ruvnet/ruflo</a></strong> ★83,696 · +470/day · ▲3.0x · day 8 — Agent harness for multi-agent swarms with native Claude Code and Codex integration.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></strong> ★35,283 · +117/day · day 11 — Local plugin that keeps tool output out of the agent&#39;s context window via a sandbox and SQLite FTS5 search, which is directly useful for saving tokens in Claude Code.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a></strong> ★5,975 · +463/day — Local desktop AI studio with chat, image and video generation, and a coding agent.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a></strong> ★20,421 · +387/day — Platform for building agentic bots across Discord, Slack, Telegram, WeChat and more.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">ethanplusai/sellbird</a></strong> ★9,520 · +241/day — Open-source outreach platform that finds leads and sends cold email using your Claude or ChatGPT plan.</div></div>
+</section>
+    <footer>
+      <div class="footer-left">AI Digest &middot; Daily Briefing</div>
+      <div class="footer-right">
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0769</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

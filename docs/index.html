@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Digest — 2026-12-08</title>
+  <title>AI Digest — 2026-12-09</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -327,65 +327,68 @@
   <div class="masthead">
     <p class="masthead-kicker">Daily AI Intelligence</p>
     <h1 class="masthead-title">AI Digest</h1>
-    <p class="masthead-date">Tuesday, 08 December 2026</p>
+    <p class="masthead-date">Wednesday, 09 December 2026</p>
   </div>
   <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#tool-updates">Tool Updates</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
   <div class="wrapper">
     <div class="tldr-block">
       <span class="tldr-label">TL;DR</span>
-      <p>A new study found that simply letting a coding agent run with no skill file often beat elaborate optimizers, and a local-model test with Qwen4 shows cheaper models can plan well but need more correction on implementation. Claude Code v2.1.339 warns that auto mode&#39;s built-in safety check is ending, which may affect hooks that edit tool input. Separately, labs reportedly found cryptographic weaknesses with unreleased models, prompting browser changes to P-256 trust.</p>
+      <p>Anthropic now bans using Claude to develop new methods for breaking widely used cryptography, amid government pressure on AI labs over cryptanalysis. Claude Code v2.1.340 shipped with many fixes, and new research shows cheap &quot;decision models&quot; can replace frontier LLMs for routing-style agent steps at a fraction of the cost. OpenRouter&#39;s State of AI report shows agents now drive 79% of tokens, so cost control matters more than ever.</p>
     </div>
     <section class="section" id="general-ai-developments">
   <div class="section-header">
     <span class="section-number">01</span>
     <h2 class="section-title">General AI Developments</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/" target="_blank" rel="noopener">Top 100 Papers of 2026 and NeurIPS 2026 field report</a></div><div class="entry-body">Anthropic and OpenAI reportedly confirmed that unreleased models found weaknesses in the mathematical foundations of existing cryptosystems, and Chrome and Edge plan to stop trusting ECDSA P-256 CA chains in March 2027. The attack cost is disputed and the browser plans are not officially linked to the disclosures, so treat the details as developing.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener">State of AI, 2026</a></div><div class="entry-body">Agents now send 79% of OpenRouter tokens (up from 19%), and the average agentic request carries about 24× the tokens of a human one. Open-weight models handle 73–78% of tokens, but closed models still take nearly three-quarters of spend.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener">Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad</a></div><div class="entry-body">Documents the December timeline of NSA and lab moves after AI-assisted cryptanalysis findings. It argues the proposed restrictions would harm academic research, and notes that frontier models are already refusing some ordinary crypto work.</div></div>
 </section>
 <section class="section" id="engineering-ai-workflows">
   <div class="section-header">
     <span class="section-number">02</span>
     <h2 class="section-title">Engineering &amp; AI Workflows</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.08318" target="_blank" rel="noopener">Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents</a></div><div class="entry-body">In 375 runs, an agent with no skill passed 97% of tests, simple rewriters 83–93%, and agentic optimizers only 53%. Optimizers also removed an inserted wrong rule in at most 50% of affected runs (rewriters: 95%), so try no skill first, then a simple rewrite, before elaborate skill tuning.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener">Local LLM Development is here?</a></div><div class="entry-body">A single-task comparison found Qwen4 35B-A3B produced a plan almost as good as GPT&#39;s, but it missed some security items and needed much more correction during implementation. It is anecdotal, but it highlights that review effort, not generation speed, is the hidden cost of cheaper models.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener">A web app for running live transcription through Cohere Transcribe 2</a></div><div class="entry-body">Simon Willison drove a Claude Code Remote Control session from his phone, and Claude Opus 5.5 worked out a pause-detection approach to get live transcription from models that don&#39;t support it. It&#39;s a practical example of steering an agent remotely with a preview over Tailscale.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11747" target="_blank" rel="noopener">IMPACT: Measuring Conditional Workflow Responses to Single-Span Model Substitution in Stateful LLM Agents</a></div><div class="entry-body">Across 88,080 live continuations on SWE-bench and others, swapping a smaller model into one agent step often leaves local output looking fine while final quality diverges. Savings don&#39;t reliably track outcomes, so test substitutions on real workflows before adopting them.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11774" target="_blank" rel="noopener">Agents in the Archive: Does an Agentic Loop Improve LLM Transcription and Extraction of Historical Print?</a></div><div class="entry-body">Self-checking loops helped only where a single call clearly failed, and otherwise cost 2–9× more with no significant gain. Model choice mattered more than workflow, so pilot a loop before paying for it.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11786" target="_blank" rel="noopener">Breadth or Depth? Toward Adaptive Search in Reflective Prompt Optimization</a></div><div class="entry-body">For automated prompt optimisation, independent revisions from the original prompt often match iterative editing. Carrying accumulated feedback forward matters more than inheriting the latest revision.</div></div>
 </section>
 <section class="section" id="tool-updates">
   <div class="section-header">
     <span class="section-number">03</span>
     <h2 class="section-title">Tool Updates</h2>
   </div>
-  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener">v2.1.339</a><span class="tool-tag">v2.1.339</span></div><div class="tool-desc">Claude Code warns that auto mode&#39;s built-in safety check is ending, with a separate warning for hooks that edit tool input, so audit those hooks. It also adds Haiku 5.5 on Bedrock, Vertex and Foundry, adds Remote Control, /background and /fork to Code Mode, and fixes a double-counted first message after a pause and /btw re-paying for the whole conversation.</div></div>
-<div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.42" target="_blank" rel="noopener">rust-v0.176.0-alpha.42</a><span class="tool-tag">v0.176.0</span></div><div class="tool-desc">Codex shipped a run of alpha builds (alpha.38 through alpha.41 also appeared) with no release notes.</div></div>
+  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank" rel="noopener">v2.1.340</a><span class="tool-tag">v2.1.340</span></div><div class="tool-desc">Claude Code adds <code>lockedEffortLevel</code> in managed settings, Google sign-in for Vertex AI orgs, and gateway audit improvements. Many fixes include resumed-conversation message loss, hangs when git doesn&#39;t respond, auto mode refusing hook-modified actions, a plugin regression from 2.1.339, and MCP tools staying unavailable after slow server replies.</div></div>
+<div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0" target="_blank" rel="noopener">0.175.0</a></div><div class="tool-desc">Codex adds <code>codex exec --cloud</code> for scripted Cloud tasks and a worktree-wide <code>/diff</code>. It deprecates <code>-c</code>/<code>--config</code> and removes the legacy <code>codex cloud</code> and <code>codex apply</code> commands. Alpha builds 0.177.0-alpha.2, 0.177.0-alpha.1, 0.176.0-alpha.45 and 0.176.0-alpha.44 shipped without notes.</div></div>
+<div class="tool-entry"><div class="tool-name"><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener">Quoting Anthropic</a></div><div class="tool-desc">Anthropic&#39;s Usage Policy now prohibits using Claude to develop novel or improved methods of breaking widely used cryptography. Expect refusals on crypto-adjacent work in your agents.</div></div>
 </section>
 <section class="section" id="token-saving-techniques">
   <div class="section-header">
     <span class="section-number">04</span>
     <h2 class="section-title">Token Saving Techniques</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.08325" target="_blank" rel="noopener">prompt2adapter: From a Task Description to a System 1.5 Adapter</a></div><div class="entry-body">Task-specific LoRA adapters trained from four examples came within 1.5–2.5 points of a reasoning model on toxic-comment classification while using 2 output tokens instead of 543. It&#39;s a cost lever for repetitive classification subtasks.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11744" target="_blank" rel="noopener">Where Decisions End and Generation Begins: Discriminative Decision Primitives for Medical Agents</a></div><div class="entry-body">Routine agent choices such as tool routing or an evidence-sufficiency check can go to a scoring model instead of a generative LLM. It cost 228× less at 0.758 vs 0.790 accuracy, and a confidence-fallback loop cut API cost to 59% with little change in task success.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.11784" target="_blank" rel="noopener">Interpretable Specifications for Sequential Refinement of LLM Output</a></div><div class="entry-body">A simple iterative refinement baseline stayed competitive at about a third of the cost of the heavy method. It suggests routing only low-quality first drafts to expensive refinement.</div></div>
 </section>
 <section class="section" id="github-trending">
   <div class="section-header">
     <span class="section-number">05</span>
     <h2 class="section-title">GitHub Trending</h2>
   </div>
-  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></strong> ★62,040 · +400/day · ▲1.5x · day 7 — Gives coding agents access to Chrome DevTools via MCP.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/helm/helm" target="_blank" rel="noopener">helm/helm</a></strong> ★30,662 · +17/day — The Kubernetes package manager.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a></strong> ★9,679 · +1,704/day · day 3 — An agent skill that turns a process or problem into a folder-structured workspace for agents, or restructures an existing folder into one.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener">ruvnet/ruflo</a></strong> ★83,227 · +135/day · day 7 — An agent harness for multi-agent swarms and autonomous workflows with native Claude Code and Codex integration.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/prettier/prettier" target="_blank" rel="noopener">prettier/prettier</a></strong> ★52,557 · +17/day — An opinionated code formatter.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/fluxcd/flux2" target="_blank" rel="noopener">fluxcd/flux2</a></strong> ★8,616 · +5/day — A GitOps-based continuous delivery solution for Kubernetes.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">rohitg00/ai-engineering-from-scratch</a></strong> ★82,196 · +219/day · day 6 — A learning curriculum for building and shipping AI engineering projects.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></strong> ★21,226 · +1,182/day · day 4 — An open standard for generative UI.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/elastic/elasticsearch" target="_blank" rel="noopener">elastic/elasticsearch</a></strong> ★79,023 · +40/day — A distributed, RESTful search engine.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/nodejs/node" target="_blank" rel="noopener">nodejs/node</a></strong> ★123,681 · +79/day · ▲5.1x · day 4 — The Node.js JavaScript runtime.</div></div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></strong> ★62,761 · +577/day · ▲2.1x · day 8 — Chrome DevTools exposed to coding agents via MCP.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a></strong> ★14,330 · +1,585/day · day 3 — Open-source inference engine that spreads models across GPU, RAM and SSD so they run on ordinary Macs and PCs.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></strong> ★9,642 · +602/day · day 2 — Autonomous hacking agent for red-team work.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></strong> ★82,754 · +344/day · day 5 — Local UI for running and training LLMs and diffusion models.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a></strong> ★67,721 · +1,563/day — Agent memory system that learns over time.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener">ruvnet/ruflo</a></strong> ★83,696 · +470/day · ▲3.0x · day 8 — Agent harness for multi-agent swarms with native Claude Code and Codex integration.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></strong> ★35,283 · +117/day · day 11 — Local plugin that keeps tool output out of the agent&#39;s context window via a sandbox and SQLite FTS5 search, which is directly useful for saving tokens in Claude Code.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a></strong> ★5,975 · +463/day — Local desktop AI studio with chat, image and video generation, and a coding agent.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a></strong> ★20,421 · +387/day — Platform for building agentic bots across Discord, Slack, Telegram, WeChat and more.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">ethanplusai/sellbird</a></strong> ★9,520 · +241/day — Open-source outreach platform that finds leads and sends cold email using your Claude or ChatGPT plan.</div></div>
 </section>
     <footer>
       <div class="footer-left">AI Digest &middot; Daily Briefing</div>
       <div class="footer-right">
-        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0571</span>
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0769</span>
       </div>
     </footer>
   </div>
