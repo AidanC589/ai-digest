@@ -1,14 +1,4 @@
 {
-  "https://construct22.com/": "2026-11-27",
-  "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/": "2026-11-27",
-  "https://janlukas.blog/posts/ai-self-hosting": "2026-11-27",
-  "https://diseasescuredbyai.com/": "2026-11-27",
-  "https://techstackups.com/articles/google-workspace-ai-agents-mcp/": "2026-11-27",
-  "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/": "2026-11-27",
-  "https://simonwillison.net/2026/Nov/26/hn-50651685/": "2026-11-27",
-  "https://swyx.io/a-design-audit-of-an-ai-built-github-clone": "2026-11-27",
-  "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/": "2026-11-27",
-  "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.8": "2026-11-27",
   "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai": "2026-11-28",
   "https://github.com/skeeto/prospero": "2026-11-28",
   "https://thesoapbox.email/archive/3": "2026-11-28",
@@ -311,5 +301,17 @@
   "https://arxiv.org/abs/2612.15525": "2026-12-11",
   "https://arxiv.org/abs/2612.15528": "2026-12-11",
   "https://arxiv.org/abs/2612.15573": "2026-12-11",
-  "https://arxiv.org/abs/2612.15575": "2026-12-11"
+  "https://arxiv.org/abs/2612.15575": "2026-12-11",
+  "https://www.danshapiro.com/blog/2026/12/search-smuggling/": "2026-12-12",
+  "https://eraofai.org/": "2026-12-12",
+  "https://www.theguardian.com/technology/2026/dec/11/ai-income-inequality-economy": "2026-12-12",
+  "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/": "2026-12-12",
+  "https://simonwillison.net/2026/Dec/11/gpt-63-astra/": "2026-12-12",
+  "https://simonwillison.net/2026/Dec/11/datasette-graphql/": "2026-12-12",
+  "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/": "2026-12-12",
+  "https://latent.space/p/ainews-template-substack-style-02ee96225573512b/": "2026-12-12",
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.346": "2026-12-12",
+  "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.4": "2026-12-12",
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.3": "2026-12-12",
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.2": "2026-12-12"
 }
