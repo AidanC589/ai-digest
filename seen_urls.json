@@ -1,14 +1,4 @@
 {
-  "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai": "2026-11-28",
-  "https://github.com/skeeto/prospero": "2026-11-28",
-  "https://thesoapbox.email/archive/3": "2026-11-28",
-  "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8": "2026-11-28",
-  "https://twitter.com/superalesha/status/2125682626056839259": "2026-11-28",
-  "https://simonwillison.net/2026/Nov/27/datasette-charts/": "2026-11-28",
-  "https://simonwillison.net/2026/Nov/27/datasette-mcp/": "2026-11-28",
-  "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/": "2026-11-28",
-  "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/": "2026-11-28",
-  "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.9": "2026-11-28",
   "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/": "2026-11-29",
   "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things": "2026-11-29",
   "https://www.verysane.ai/p/ai-isnt-that-dangerous": "2026-11-29",
@@ -313,5 +303,10 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.346": "2026-12-12",
   "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.4": "2026-12-12",
   "https://github.com/openai/codex/releases/tag/rust-v0.177.3": "2026-12-12",
-  "https://github.com/openai/codex/releases/tag/rust-v0.177.2": "2026-12-12"
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.2": "2026-12-12",
+  "https://100toolkit.com/blog/uvb-76/": "2026-12-13",
+  "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/": "2026-12-13",
+  "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/": "2026-12-13",
+  "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5": "2026-12-13",
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.4": "2026-12-13"
 }
