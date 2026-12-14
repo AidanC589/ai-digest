@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Digest — 2026-12-13</title>
+  <title>AI Digest — 2026-12-14</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -327,55 +327,57 @@
   <div class="masthead">
     <p class="masthead-kicker">Daily AI Intelligence</p>
     <h1 class="masthead-title">AI Digest</h1>
-    <p class="masthead-date">Sunday, 13 December 2026</p>
+    <p class="masthead-date">Monday, 14 December 2026</p>
   </div>
-  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#tool-updates">Tool Updates</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
+  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
   <div class="wrapper">
     <div class="tldr-block">
       <span class="tldr-label">TL;DR</span>
-      <p>Thin news day. The main item for your workflow is a trending local plugin that keeps tool output out of your coding agent&#39;s context window, plus a Cloudflare skill for running security audits through coding agents. Codex shipped two new releases, but neither came with release notes.</p>
+      <p>A live malware campaign called AI Hulud is planting poisoned config files for Claude Code, Gemini CLI and Cursor in developers&#39; own GitHub repos, so opening a poisoned folder can run a credential stealer. Review any agent config files (<code>.claude</code>, Cursor and VS Code settings) that you didn&#39;t write yourself, and rotate your GitHub tokens if you&#39;re unsure. OpenAI&#39;s GPT-6.3 Astra is also drawing attention for building animation code on its own.</p>
     </div>
     <section class="section" id="general-ai-developments">
   <div class="section-header">
     <span class="section-number">01</span>
     <h2 class="section-title">General AI Developments</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://100toolkit.com/blog/uvb-76/" target="_blank" rel="noopener">AI has cracked Russia&#39;s doomsday radio, the most famous numbers station</a></div><div class="entry-body">The author used a 1986 Soviet radio manual, public civil-defence code tables and 3,759 hobbyist-logged messages, plus AI, to rebuild the station&#39;s message book. They report that it forecast eight of one day&#39;s messages two days ahead, and seven arrived within 13 minutes. It&#39;s a concrete example of AI doing pattern reconstruction on public data.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener">GPT-6.3 Astra is a beast at video creation and 3D modeling</a></div><div class="entry-body">Simon Willison shows Astra generating a 30-second animated video by writing a custom C++ animation engine (about 1,600 lines of C++ plus Python and JS) around generated images. He also flags that ChatGPT&#39;s memory feature silently injected personal context into the prompt, which is worth knowing if you care about reproducible prompts.</div></div>
 </section>
-<section class="section" id="tool-updates">
+<section class="section" id="engineering-ai-workflows">
   <div class="section-header">
     <span class="section-number">02</span>
-    <h2 class="section-title">Tool Updates</h2>
+    <h2 class="section-title">Engineering &amp; AI Workflows</h2>
   </div>
-  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5" target="_blank" rel="noopener">0.178.0-alpha.5</a></div><div class="tool-desc">Latest Codex alpha, published without release notes. The stable 0.177.4 also shipped with only a changelog link and no notes, so there is nothing to act on yet.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading</a></div><div class="entry-body">Stolen GitHub tokens are used to commit agent config files for Claude Code, Gemini CLI, Cursor and VS Code, plus a roughly 7 MB loader, into repos victims already own, hitting about 385 repos so far. The commits reuse the previous commit message and date, and a rogue Action is added to every pipeline the token can push to, so check pushes by GitHub timestamp, audit agent config files and workflow <code>uses:</code> lines, and rotate tokens.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener">shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</a></div><div class="entry-body">A YAML-driven CLI that records a video of scripted browser actions, designed so an agent can learn the syntax from <code>--help</code> and write it itself. Handy for getting a reviewable visual record of what an agent built.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.17348" target="_blank" rel="noopener">The Answer Is Always First, and That Is Where Small Models Are Weakest: Position Bias in LLM Tool Selection on MetaTool Task2</a></div><div class="entry-body">Small Qwen3 models (0.6B to 4B) were up to 23 points less accurate when the correct tool was listed first among the candidates. Tool-list order can affect agent reliability, and the effect doesn&#39;t transfer across models, so test your own ordering.</div></div>
 </section>
 <section class="section" id="token-saving-techniques">
   <div class="section-header">
     <span class="section-number">03</span>
     <h2 class="section-title">Token Saving Techniques</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></div><div class="entry-body">A local plugin that sandboxes tool output and serves it back through SQLite FTS5 search instead of dumping it into context. It claims 99% fewer bytes in context and works with Claude Code, Codex, Gemini CLI, Copilot CLI and others. The figure is the project&#39;s own claim, so measure it on your workflows.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.17474" target="_blank" rel="noopener">Selective Tool-Context Calibration for MCP Agents</a></div><div class="entry-body">For small LLMs facing large MCP tool pools (32–256 tools), tuning the retriever that selects tools passes validation, while tuning retrieval depth or description variants does not. Pre-filtering tools rather than exposing the full pool cuts context cost.</div></div>
 </section>
 <section class="section" id="github-trending">
   <div class="section-header">
     <span class="section-number">04</span>
     <h2 class="section-title">GitHub Trending</h2>
   </div>
-  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></strong> ★38,684 · +1,067/day · ▲5.5x · day 15 — Local plugin that keeps tool output out of coding agents&#39; context windows using a sandbox and SQLite FTS5 search.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail</a></strong> ★211,558 · +1,323/day · ▲1.6x · day 11 — Prompts your AI agent to behave like a &quot;laziest senior dev&quot;, favouring code you never had to write.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">cloudflare/security-audit-skill</a></strong> ★86,805 · +835/day · day 15 — Coding-agent skill that runs multi-phase security audits and outputs independently verified, machine-readable findings.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener">twobirdsfly/Hentai-Park</a></strong> ★11,351 · +1,651/day · day 2 — Cross-platform client that aggregates adult content (images, video, audio, novels, games) with search, downloads and privacy controls.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">koala73/worldmonitor</a></strong> ★93,956 · +606/day · day 4 — Open-source real-time global intelligence dashboard with a REST API and MCP server covering geopolitics, shipping and markets.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon</a></strong> ★53,228 · +78/day — AI pentester that reads your source, finds attack vectors and runs real exploits to prove vulnerabilities before production.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">AlexsJones/llmfit</a></strong> ★40,078 · +193/day — Single command that tells you which of hundreds of models and providers will run on your hardware.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a></strong> ★271,504 · +579/day · day 3 — Agent framework from Nous Research, pitched as an agent that grows with you.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener">shiyu-coder/Kronos</a></strong> ★48,969 · +65/day · day 6 — Foundation model trained on the &quot;language&quot; of financial markets.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/MervinPraison/PraisonAI" target="_blank" rel="noopener">MervinPraison/PraisonAI</a></strong> ★10,206 · +27/day · day 2 — Open-source Python agent framework for private, fully offline AI agents aimed at regulated teams.</div></div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">heygen-com/hyperframes</a></strong> ★103,682 · +1,923/day · ▲2.9x · day 4 — Open-source AI video editor where you write HTML and render MP4, driven by Claude Code, Codex or a free Studio app.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></strong> ★40,134 · +1,524/day · ▲7.3x · day 16 — Local plugin that keeps tool output out of your coding agent&#39;s context window using a sandbox and SQLite FTS5 search; works with Claude Code, Codex, Gemini CLI and others.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/abhinavxd/libredesk" target="_blank" rel="noopener">abhinavxd/libredesk</a></strong> ★4,819 · +773/day · day 2 — Self-hosted customer support desk in a single Go binary, positioned as a lightweight Intercom/Zendesk alternative.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/horizon-rust/horizon" target="_blank" rel="noopener">horizon-rust/horizon</a></strong> ★12,673 · +131/day — A rewrite of Minecraft 26.3 in Rust.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/openai/skills" target="_blank" rel="noopener">openai/skills</a></strong> ★29,770 · +185/day — Skills catalog for Codex.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Alishahryar1/free-claude-code" target="_blank" rel="noopener">Alishahryar1/free-claude-code</a></strong> ★79,874 · +500/day · ▲1.5x · day 5 — Lets you run Claude Code, Codex and other harnesses via free token allotments from terminal, IDE, phone or browser.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener">twobirdsfly/Hentai-Park</a></strong> ★14,755 · +3,388/day · day 3 — Cross-platform client aggregating adult content (images, video, audio, novels, games) with search and offline download.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">AlexsJones/llmfit</a></strong> ★40,660 · +553/day · day 2 — One command to find which of hundreds of models and providers will run on your hardware.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon</a></strong> ★53,945 · +672/day · day 2 — AI pentester that analyses web app source, finds attack vectors and runs real exploits to prove vulnerabilities, relevant for vetting AI-generated code.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a></strong> ★272,167 · +676/day · day 4 — An agent framework pitched as one that grows with you.</div></div>
 </section>
     <footer>
       <div class="footer-left">AI Digest &middot; Daily Briefing</div>
       <div class="footer-right">
-        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0240</span>
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0509</span>
       </div>
     </footer>
   </div>
