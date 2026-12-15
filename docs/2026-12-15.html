@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Digest — 2026-12-15</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0e0d;
+      --paper: #f5f1eb;
+      --warm-mid: #e8e0d4;
+      --rule: #c8bfb0;
+      --accent: #c0392b;
+      --accent-dim: #e8d5d3;
+      --muted: #7a7268;
+      --tag-bg: #0f0e0d;
+      --tag-fg: #f5f1eb;
+      --link: #1a4a6b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      border-bottom: 3px solid var(--ink);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 8px, transparent 8px, transparent 16px);
+      margin-bottom: 1.5rem;
+    }
+
+    .masthead-kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .masthead-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .masthead-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── NAV BAR ── */
+    .nav-bar {
+      border-bottom: 1px solid var(--rule);
+      padding: 0.6rem 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      text-align: center;
+      background: var(--warm-mid);
+    }
+
+    .nav-bar a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0 1rem;
+      border-right: 1px solid var(--rule);
+      transition: color 0.15s;
+    }
+    .nav-bar a:last-child { border-right: none; }
+    .nav-bar a:hover { color: var(--ink); }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── TL;DR ── */
+    .tldr-block {
+      margin: 2.5rem 0;
+      border: 1px solid var(--ink);
+      position: relative;
+    }
+
+    .tldr-label {
+      position: absolute;
+      top: -0.75rem;
+      left: 1.2rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.6rem;
+    }
+
+    .tldr-block p {
+      padding: 1.5rem 1.4rem 1.3rem;
+      font-size: 0.93rem;
+      font-style: italic;
+      color: var(--ink);
+      font-family: 'DM Serif Display', serif;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .tldr-block p strong {
+      font-style: normal;
+      font-weight: 400;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── ENTRY ── */
+    .entry {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .entry:last-child { border-bottom: none; }
+
+    .entry-source {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .entry-source a {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .entry-source a:hover { border-color: var(--link); }
+
+    .entry-body {
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: #1e1c1a;
+    }
+
+    .entry-body strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ── TOOL UPDATE ENTRIES ── */
+    .tool-entry {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tool-entry:last-child { border-bottom: none; }
+
+    .tool-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .tool-name a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .tool-name a:hover { border-color: var(--ink); }
+
+    .tool-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      padding: 0.1rem 0.4rem;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    .tool-tag.alpha { background: #6b4f1a; }
+    .tool-tag.minor { background: #2a5a3a; }
+
+    /* GitHub Trending [AI]/[Other] chip — leads the row rather than trailing it */
+    .tool-tag.repo-tag { margin-left: 0; margin-right: 0.5rem; }
+    .tool-tag.repo-tag.other { background: var(--muted); }
+
+    .tool-desc {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #1e1c1a;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 3px solid var(--ink);
+      padding: 1.2rem 0;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-left {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .footer-right {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .footer-archive {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .footer-archive:hover { border-color: var(--link); }
+
+    .cost-pill {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      background: var(--warm-mid);
+      border: 1px solid var(--rule);
+      padding: 0.1rem 0.5rem;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 1rem 0;
+      font-style: italic;
+    }
+
+    .section + .section { border-top: none; }
+
+    @media (max-width: 480px) {
+      .masthead-title { font-size: 2.4rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="masthead">
+    <p class="masthead-kicker">Daily AI Intelligence</p>
+    <h1 class="masthead-title">AI Digest</h1>
+    <p class="masthead-date">Tuesday, 15 December 2026</p>
+  </div>
+  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#tool-updates">Tool Updates</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
+  <div class="wrapper">
+    <div class="tldr-block">
+      <span class="tldr-label">TL;DR</span>
+      <p>Claude Code 2.1.347 and 2.1.348 add a built-in tool for testing your code-review setup and a safeguard against destructive <code>rm</code> commands, and fix a batch of auto mode bugs. The Go team reports that LLM-generated contributions have more than doubled while the share that land has dropped sharply, and argues human review matters most. OpenAI shipped Skydive, a real-time computer-use mode that it says is 17–26x faster.</p>
+    </div>
+    <section class="section" id="general-ai-developments">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">General AI Developments</h2>
+  </div>
+  <div class="entry"><div class="entry-source"><a href="https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/" target="_blank" rel="noopener">OpenAI&#39;s Skydive makes for 10x-26x faster Realtime Computer Use</a></div><div class="entry-body">Skydive streams the desktop as live video instead of taking screenshots, and OpenAI says it cut OSWorld 2.1 task time from about 11 minutes to about 2 at similar accuracy. The speed figures are vendor-reported and it is currently Mac-only, so treat them as unverified for now.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.19047" target="_blank" rel="noopener">The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs</a></div><div class="entry-body">Benchmarks that correlate strongly overall can show near-zero or reversed rank agreement among top models. A frontier model that ranks first on one benchmark and last on another is therefore not unusual, so don&#39;t pick a model on a single leaderboard.</div></div>
+</section>
+<section class="section" id="engineering-ai-workflows">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Engineering &amp; AI Workflows</h2>
+  </div>
+  <div class="entry"><div class="entry-source"><a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener">Go Contributions in the LLM Era</a></div><div class="entry-body">Go&#39;s CL volume has more than doubled year over year, and casual contributions have tripled while their landing rate halved to 30%. The team argues that human review is non-negotiable for foundational software because LLMs can&#39;t uphold simplicity and maintainability on their own. That is a strong argument for your own review standards.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://latent.space/p/harbor/" target="_blank" rel="noopener">How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest</a></div><div class="entry-body">This covers how to build sandboxed agent evals with verifiers, including catching agents that reward-hack and turning &quot;this sucks&quot; feedback into reusable rubrics. It also covers stopping expensive eval runs early when a model is losing.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://importai.substack.com/p/import-ai-484-semi-autonomous-ai" target="_blank" rel="noopener">Import AI 484: Semi-autonomous AI research; Google&#39;s cell LLM; and a love letter for an AI</a></div><div class="entry-body">An Opus 5.5 agent running in Claude Code for seven weeks on a single subscription, with a Hugging Face account and compute credits, produced 38 models with over 250k downloads. It shows long-running autonomous Claude Code setups are practical, with humans in the loop only through tickets.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/14/sarah-drasner/" target="_blank" rel="noopener">Quoting Sarah Drasner</a></div><div class="entry-body">AI removes much of the toolchain and binding friction that kept teams off WASM, while agent-generated code creates demand for fast, portable sandboxes. It is worth a fresh look if you need to isolate generated code.</div></div>
+</section>
+<section class="section" id="tool-updates">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Tool Updates</h2>
+  </div>
+  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank" rel="noopener">v2.1.347</a><span class="tool-tag">v2.1.347</span></div><div class="tool-desc">Adds <code>/eval-builder</code> (beta) to test <code>/code-review</code> against your past PRs and see whether a <code>REVIEW.md</code> change helps. It also refuses <code>rm</code> of your home folder or system directories, even in scripts on macOS, Linux and WSL, and adds a prompt to allow actions auto mode blocked. Fixes include compaction telling Claude to continue without asking you anything, and auto mode ignoring what you say when deciding what to allow.</div></div>
+<div class="tool-entry"><div class="tool-name"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank" rel="noopener">v2.1.348</a><span class="tool-tag">v2.1.348</span></div><div class="tool-desc">Fixes regressions from 2.1.347: tools lost after short network drops on HTTP MCP servers, and every message failing behind gateways that reject a new beta header with a 403. It also fixes auto mode blocking approved plan steps and edits to files like <code>package.json</code>, rewinds restoring the wrong file text after a compaction, and Claude overwriting a file it hadn&#39;t seen. Adds attachments to <code>UserPromptSubmit</code> hook input and a Windows Git Bash <code>rm</code> home-folder check.</div></div>
+<div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.178.0" target="_blank" rel="noopener">0.178.0</a></div><div class="tool-desc">Codex now defaults new chats to GPT-6.3 Astra for eligible accounts, adds <code>/goal</code> and <code>/persistent</code> modes, and shows monthly spend with warnings at 70% and 85%. It also fixes permission and workspace handling when switching, resuming or forking chats, and keeps protected workspace metadata read-only in Linux and macOS sandboxes. Alphas 0.179.0-alpha.2 to alpha.4 and 0.180.0-alpha.1 followed with no notes.</div></div>
+</section>
+<section class="section" id="token-saving-techniques">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Token Saving Techniques</h2>
+  </div>
+  <div class="entry"><div class="entry-source"><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></div><div class="entry-body">A local plugin that keeps tool output out of the agent&#39;s context window by sandboxing it and using SQLite FTS5 search, claiming 99% fewer bytes in context. It works with Claude Code, Codex and several other agents. The reduction figure is the project&#39;s own claim.</div></div>
+</section>
+<section class="section" id="github-trending">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">GitHub Trending</h2>
+  </div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></strong> ★15,866 · +1,689/day · ▲1.7x · day 3 — An autonomous hacking agent for red team operations.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">heygen-com/hyperframes</a></strong> ★106,591 · +3,188/day · ▲4.6x · day 5 — An open-source AI video editor where you write HTML and render MP4, driven by Claude Code, Codex or a free Studio app.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a></strong> ★272,978 · +671/day · day 5 — An agent framework pitched as one that grows with you.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/horizon-rust/horizon" target="_blank" rel="noopener">horizon-rust/horizon</a></strong> ★13,916 · +1,215/day · day 2 — A Rust rewrite of Minecraft 26.3.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener">twobirdsfly/Hentai-Park</a></strong> ★17,251 · +2,655/day · day 4 — A cross-platform client that aggregates adult content, with search, downloads and privacy controls. NSFW.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a></strong> ★338,472 · +589/day · day 31 — An agentic skills framework and software development methodology.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></strong> ★41,122 · +970/day · ▲4.4x · day 17 — A local plugin that keeps tool output out of coding agents&#39; context windows using sandboxing and SQLite FTS5 search.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener">shiyu-coder/Kronos</a></strong> ★49,430 · +109/day · day 7 — A foundation model for the language of financial markets.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></strong> ★348,201 · +904/day · day 19 — A collection of agent skills from Matt Pocock&#39;s <code>.agents</code> directory.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/danieldaeschle/rusty-teams" target="_blank" rel="noopener">danieldaeschle/rusty-teams</a></strong> ★1,813 · +616/day — A fast, native Microsoft Teams chat client written in Rust.</div></div>
+</section>
+    <footer>
+      <div class="footer-left">AI Digest &middot; Daily Briefing</div>
+      <div class="footer-right">
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0795</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
