@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Digest — 2026-12-20</title>
+  <title>AI Digest — 2026-12-21</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -327,48 +327,66 @@
   <div class="masthead">
     <p class="masthead-kicker">Daily AI Intelligence</p>
     <h1 class="masthead-title">AI Digest</h1>
-    <p class="masthead-date">Sunday, 20 December 2026</p>
+    <p class="masthead-date">Monday, 21 December 2026</p>
   </div>
-  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#github-trending">GitHub Trending</a></nav>
+  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#tool-updates">Tool Updates</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
   <div class="wrapper">
     <div class="tldr-block">
       <span class="tldr-label">TL;DR</span>
-      <p>Quiet day for news. Simon Willison&#39;s behind-the-scenes post shows how Claude Code is used to build the transcript pages on datasette.io. GitHub Trending is dominated by agent &quot;skills&quot; collections and MCP-based tooling.</p>
+      <p>Anthropic says its next Opus model will refuse to help with LLM pretraining work, which draws criticism from parts of the AI industry. An EY survey finds 58% of employees think checking AI agents&#39; work takes more effort than doing it themselves. A new paper shows LLMs fabricate values when forced to &quot;repair&quot; flagged data, but abstaining or grounding in provenance nearly eliminates it.</p>
     </div>
     <section class="section" id="general-ai-developments">
   <div class="section-header">
     <span class="section-number">01</span>
     <h2 class="section-title">General AI Developments</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/" target="_blank" rel="noopener">Quoting Maciej Cegłowski</a></div><div class="entry-body">Cegłowski observed a sharp divide at an AI summit: people who use AI coding assistants for code or data work were convinced it is transformative, while those who had only used it for text were far more dismissive. This is an observation from one event, not data.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" target="_blank" rel="noopener">Anthropic to block Claude from being used to pretrain new AI models</a></div><div class="entry-body">The next Opus will refuse work on pretraining data, tokenizers, architectures, optimizers and scaling, while Anthropic&#39;s own internal use continues. Allowed work such as recommendation systems and fraud models is unaffected, but critics including Elon Musk and Hugging Face&#39;s CEO warn the blocks could be too broad, so watch for false refusals on adjacent ML work.</div></div>
 </section>
 <section class="section" id="engineering-ai-workflows">
   <div class="section-header">
     <span class="section-number">02</span>
     <h2 class="section-title">Engineering &amp; AI Workflows</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/19/datasette-io/" target="_blank" rel="noopener">How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)</a></div><div class="entry-body">Simon Willison walks through how datasette.io runs on Datasette itself, with video transcript pages built using MacWhisper and Claude Code. It&#39;s a practical example of the &quot;Baked Data&quot; pattern combined with AI-assisted content generation.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned" target="_blank" rel="noopener">EY study finds AI value is lost where work hasn&#39;t been redesigned</a></div><div class="entry-body">In a survey of 21,500 employees, 58% say verifying AI agents&#39; output takes more effort than doing the work themselves, and only 35% have seen workflows redesigned around AI. 69% face token or cost limits. The takeaway is that review overhead, not generation, is the bottleneck.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.29853" target="_blank" rel="noopener">Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate</a></div><div class="entry-body">When models were forced to repair records that failed validation, 85–91% of outputs changed values to pass the check while contradicting the source. Adding an abstention option and a provenance-grounded prompt that forbids back-calculation cut fabrication to near zero. Design validators to trigger abstention, not auto-fix.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.29571" target="_blank" rel="noopener">LLMs Judge You Harshly When You Speak Figuratively</a></div><div class="entry-body">Rephrasing a question as metaphor, hyperbole or sarcasm made all nine models judge more harshly, and open-source models flipped verdicts up to 11.1% of the time. The effect extends to LLM-based paper and resume review, so keep wording literal in review and judge prompts.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://www.manifold.security/blog/chicane-open-source-web-decoy" target="_blank" rel="noopener">Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks</a></div><div class="entry-body">An open-source proxy serves fake decoy responses to AI attack agents without touching your app. In one test, requests reaching the site dropped from 4,707 to 27 with one model, though each figure comes from a single pair of runs.</div></div>
+</section>
+<section class="section" id="tool-updates">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Tool Updates</h2>
+  </div>
+  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16" target="_blank" rel="noopener">rust-v0.180.0-alpha.16</a><span class="tool-tag">v0.180.0</span></div><div class="tool-desc">Codex shipped a run of 0.180.0 alpha builds (alpha.12 through alpha.16) with no release notes. Treat them as pre-release and skip them for production use.</div></div>
+</section>
+<section class="section" id="token-saving-techniques">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Token Saving Techniques</h2>
+  </div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.29871" target="_blank" rel="noopener">Thinking Fast When You Have No Time: Training Reasoning LLMs Under Time Constraints</a></div><div class="entry-body">Training on multi-question prompts under a shared response budget cut reasoning tokens by 35–50% with comparable accuracy on math benchmarks. It is a training-side result, but it shows reasoning length can be reduced without explicit length penalties.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.29567" target="_blank" rel="noopener">TriAD: A Tri-Mode Autoregressive-Diffusion Language Model</a></div><div class="entry-body">Lightweight adapters on a frozen Qwen3-8B enable self-speculative decoding with a 5.47× decode speedup at batch size one. This is an inference-serving gain for self-hosted models, not an API-level saving.</div></div>
 </section>
 <section class="section" id="github-trending">
   <div class="section-header">
-    <span class="section-number">03</span>
+    <span class="section-number">05</span>
     <h2 class="section-title">GitHub Trending</h2>
   </div>
-  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/google/GNM" target="_blank" rel="noopener">google/GNM</a></strong> ★3,373 · +351/day — An open ecosystem of parametric human models and perception stacks, starting with GNM Head.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Leonxlnx/cinetic</a></strong> ★5,773 · +1,319/day · day 2 — Creates cinematic launch films and motion design from code, directed by your coding agent.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">sickn33/agentic-awesome-skills</a></strong> ★52,350 · +91/day — A library of 3,800+ reusable agent skills for Claude Code, Codex, Cursor and Gemini CLI, with local catalog discovery and plan preview via CLI, MCP and plugins.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/HiveForensics-AI/knolo-core" target="_blank" rel="noopener">HiveForensics-AI/knolo-core</a></strong> ★566 · +21/day — A framework for agents to share knowledge via portable, digest-pinned Knowledge Images mounted over MCP, with no vector DB required.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></strong> ★353,331 · +1,170/day · day 24 — Matt Pocock&#39;s personal collection of agent skills taken from his .agents directory.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/commaai/openpilot" target="_blank" rel="noopener">commaai/openpilot</a></strong> ★66,300 · +382/day · day 3 — An operating system for robotics that currently upgrades driver assistance on 300+ supported cars.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">fastrepl/anarlog</a></strong> ★11,272 · +595/day · day 2 — A local-first, bot-free AI meeting notepad in Rust with SQLite storage and bring-your-own-key, positioned as an alternative to Granola.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/NVIDIA/physicsnemo" target="_blank" rel="noopener">NVIDIA/physicsnemo</a></strong> ★4,222 · +304/day · day 2 — An open-source framework for researching, training and deploying Physics-AI models.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/antirez/ds4" target="_blank" rel="noopener">antirez/ds4</a></strong> ★24,928 · +77/day — A local inference engine for DeepSeek 4 Flash and PRO on Metal, CUDA and ROCm.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener">0x4m4/hexstrike-ai</a></strong> ★15,933 · +299/day — An MCP server that lets AI agents autonomously run 150+ offensive security tools, which is powerful but carries obvious security risk if misconfigured.</div></div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/google/GNM" target="_blank" rel="noopener">google/GNM</a></strong> ★5,169 · +1,240/day · day 2 — An open ecosystem of parametric human models and perception stacks, starting with GNM Head.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/HiveForensics-AI/knolo-core" target="_blank" rel="noopener">HiveForensics-AI/knolo-core</a></strong> ★1,046 · +327/day · day 2 — A local-first framework for agents to share knowledge as portable, digest-pinned Knowledge Images mounted over MCP, with no vector DB required.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Leonxlnx/cinetic</a></strong> ★7,743 · +1,369/day · day 3 — Cinematic launch films and motion design generated from code and directed by your coding agent.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener">ag-ui-protocol/ag-ui</a></strong> ★23,601 · +57/day · day 4 — AG-UI, an agent-user interaction protocol for bringing agents into frontend applications.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener">1jehuang/jcode</a></strong> ★23,261 · +180/day — A high-performance Rust coding agent harness built for heavy multi-agent dev workflows.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/antirez/ds4" target="_blank" rel="noopener">antirez/ds4</a></strong> ★25,168 · +202/day · day 2 — A local inference engine for DeepSeek 4 Flash and PRO on Metal, CUDA and ROCm.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">sickn33/agentic-awesome-skills</a></strong> ★53,106 · +613/day · day 2 — A large catalog of reusable agent skills for Claude Code, Codex, Cursor and Gemini CLI, with local discovery and plan preview.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/google-research/harness2" target="_blank" rel="noopener">google-research/harness2</a></strong> ★31,407 · +352/day — A Google Research repo with no description provided; the name suggests an agent or evaluation harness.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/SnailSploit/Claude-Red" target="_blank" rel="noopener">SnailSploit/Claude-Red</a></strong> ★13,193 · +188/day · ▲2.4x · day 2 — A library of offensive-security SKILL.md files that prime Claude with methodology for attack surfaces from SQLi to exploit development.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">fastrepl/anarlog</a></strong> ★12,083 · +533/day · day 3 — An open-source, local-first AI meeting notepad built in Rust with local SQLite and bring-your-own-key.</div></div>
 </section>
     <footer>
       <div class="footer-left">AI Digest &middot; Daily Briefing</div>
       <div class="footer-right">
-        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0202</span>
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0599</span>
       </div>
     </footer>
   </div>
