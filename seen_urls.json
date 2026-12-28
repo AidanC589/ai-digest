@@ -1,9 +1,4 @@
 {
-  "https://100toolkit.com/blog/uvb-76/": "2026-12-13",
-  "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/": "2026-12-13",
-  "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/": "2026-12-13",
-  "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5": "2026-12-13",
-  "https://github.com/openai/codex/releases/tag/rust-v0.177.4": "2026-12-13",
   "https://news.ycombinator.com/item?id=50890747": "2026-12-14",
   "https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/": "2026-12-14",
   "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/": "2026-12-14",
@@ -308,5 +303,20 @@
   "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28": "2026-12-27",
   "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27": "2026-12-27",
   "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26": "2026-12-27",
-  "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25": "2026-12-27"
+  "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25": "2026-12-27",
+  "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/": "2026-12-28",
+  "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028": "2026-12-28",
+  "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de": "2026-12-28",
+  "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027": "2026-12-28",
+  "https://epoch.ai/data-insights/nvidia-euv-capacity-share": "2026-12-28",
+  "https://www.nippon.com/en/articles/-/58275": "2026-12-28",
+  "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html": "2026-12-28",
+  "https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/": "2026-12-28",
+  "https://simonwillison.net/2026/Dec/27/git-repos-static/": "2026-12-28",
+  "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/": "2026-12-28",
+  "https://simonwillison.net/2026/Dec/27/hn-51072289/": "2026-12-28",
+  "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33": "2026-12-28",
+  "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32": "2026-12-28",
+  "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31": "2026-12-28",
+  "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30": "2026-12-28"
 }
