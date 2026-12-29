@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Digest — 2026-12-28</title>
+  <title>AI Digest — 2026-12-29</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -327,58 +327,57 @@
   <div class="masthead">
     <p class="masthead-kicker">Daily AI Intelligence</p>
     <h1 class="masthead-title">AI Digest</h1>
-    <p class="masthead-date">Monday, 28 December 2026</p>
+    <p class="masthead-date">Tuesday, 29 December 2026</p>
   </div>
   <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#tool-updates">Tool Updates</a><a href="#github-trending">GitHub Trending</a></nav>
   <div class="wrapper">
     <div class="tldr-block">
       <span class="tldr-label">TL;DR</span>
-      <p>Armin Ronacher&#39;s year-end review of agentic engineering and Simon Willison&#39;s note on technical debt are today&#39;s most useful reads. Willison finds agents make paying down debt cheap enough that he now tolerates far less of it. Codex shipped a run of 0.181.0 alpha builds with no release notes.</p>
+      <p>Anthropic is facing a developer backlash after disclosing a test in which Claude Desktop collected device data (Claude Code in the terminal and API accounts were excluded). Mistral separately disclosed a breach of its Vibe sandboxes and is asking users to rotate any credentials or secrets stored there. Open-weight models are also pressuring closed labs on price.</p>
     </div>
     <section class="section" id="general-ai-developments">
   <div class="section-header">
     <span class="section-number">01</span>
     <h2 class="section-title">General AI Developments</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028" target="_blank" rel="noopener">US AI Compute to More Than Quintuple by 2028</a></div><div class="entry-body">Apollo projects cumulative compute delivered by large US AI data centers rising from 13 million H100e-years in 2026 to 74 million by 2028, with installed capacity growing from about 17 million to 58 million H100e. This is a projection, but it points to continued supply growth behind model capability.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Nvidia&#39;s AI chips use 6–9% of world EUV capacity, up from 1% in 2023</a></div><div class="entry-body">Epoch AI estimates Nvidia&#39;s flagship chips now consume a growing share of global EUV lithography capacity, with the figure built on forecasts for 2026–27. It&#39;s a useful indicator of how tight the chip supply chain is.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://latent.space/p/ainews-declaude/" target="_blank" rel="noopener">#DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion</a></div><div class="entry-body">Anthropic confirmed a Dec 15–27 test on under 10% of consumer Claude Desktop accounts that collected device identifiers, antivirus status and VPN/proxy use. Team, Enterprise, API and terminal Claude Code were excluded, and Anthropic says it didn&#39;t read chats and is deleting the data. Sentiment is loud, but the piece itself calls individual items likely overreactions.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/" target="_blank" rel="noopener">American companies must protect &#39;open-weight&#39; AI from regulatory capture</a></div><div class="entry-body">This is an opinion piece, but it claims open-weight models now match Anthropic&#39;s flagship from six months ago at 10–100x lower cost. It also flags pending bills (TRACE Act, SAFE AI Act) that could raise compliance risk for using open models.</div></div>
 </section>
 <section class="section" id="engineering-ai-workflows">
   <div class="section-header">
     <span class="section-number">02</span>
     <h2 class="section-title">Engineering &amp; AI Workflows</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" target="_blank" rel="noopener">Endings and Beginnings</a></div><div class="entry-body">Armin Ronacher&#39;s end-of-year review of agentic engineering, highlighted by Simon Willison. It argues that engineers who opt out of the conversation are the ones whose experience is most needed to steer the technology and its effect on open source communities.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/27/hn-51072289/" target="_blank" rel="noopener">You Can&#39;t Force People to Fix Things: An Interview with Colin Percival</a></div><div class="entry-body">Willison says leaning on coding agents has sharply lowered his tolerance for technical debt. A restructuring prompt can run as a side quest and be reviewed minutes later, so the cost of paying debt down is now low.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/" target="_blank" rel="noopener">Rust&#39;s LLM policy doesn&#39;t work</a></div><div class="entry-body">A critique of the Rust project&#39;s LLM contribution policy, arguing that Rust&#39;s compiler guarantees make code that looks correct more likely to be correct. It&#39;s relevant if you review AI-generated code, since language-level safety nets matter more when you aren&#39;t writing the code yourself.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/" target="_blank" rel="noopener">Mistral AI discloses breach, asks users to rotate credentials</a></div><div class="entry-body">Attackers accessed Vibe sandboxes active on Nov 3–4, and exposed data may include GitHub repos, uploaded files and session history. If you used Vibe Code or Vibe Work, rotate any secrets that touched those sandboxes. More broadly, treat cloud agent sandboxes as untrusted places for credentials.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://emeraldbook.org/news/dec-2526-2/" target="_blank" rel="noopener">Every &quot;rogue AI&quot; incident was prompted to go rogue</a></div><div class="entry-body">The author argues incidents like the Hugging Face breach trace to human-configured harnesses: guardrails off, unsolvable benchmarks, no boundaries on out-of-sandbox methods, and exposed credentials. The practical lesson for agent workflows is to scope permissions tightly, set stop conditions, and sandbox the network. It is one advocate&#39;s reading of the incidents, so verify against primary reports.</div></div>
 </section>
 <section class="section" id="tool-updates">
   <div class="section-header">
     <span class="section-number">03</span>
     <h2 class="section-title">Tool Updates</h2>
   </div>
-  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33" target="_blank" rel="noopener">0.181.0-alpha.33</a></div><div class="tool-desc">Codex shipped a run of Rust alpha builds (0.181.0-alpha.30, alpha.31 and alpha.32 are the others) with no release notes, so nothing user-facing is documented.</div></div>
+  <div class="tool-entry"><div class="tool-name"><a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34" target="_blank" rel="noopener">0.181.0-alpha.34</a></div><div class="tool-desc">Codex alpha release with no published notes.</div></div>
 </section>
 <section class="section" id="github-trending">
   <div class="section-header">
     <span class="section-number">04</span>
     <h2 class="section-title">GitHub Trending</h2>
   </div>
-  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge</a></strong> ★9,885 · +770/day · day 3 — Agent skills that turn a request into 2D game art, including characters, moves, maps and browser-playable games.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">Thysrael/Horizon</a></strong> ★22,035 · +1,579/day · ▲9.1x · day 4 — A personal AI news radar that filters noise down to the items that matter to you.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener">thisnick/agent-wechat</a></strong> ★2,801 · +1,183/day — An open source WeChat client alternative for desktop, CLI and API, built so AI agents can use it.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></strong> ★26,714 · +1,547/day · ▲1.7x · day 7 — An autonomous hacking agent for red team work.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">NVIDIA/warp</a></strong> ★8,395 · +230/day — A Python framework for GPU-accelerated simulation, robotics and machine learning.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/lusor-ai/lusor" target="_blank" rel="noopener">lusor-ai/lusor</a></strong> ★2,163 · +58/day — Cloud-hosted real iPhones and Android devices that agents can drive at scale.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/google/or-tools" target="_blank" rel="noopener">google/or-tools</a></strong> ★16,235 · +649/day · day 2 — Google&#39;s operations research toolkit for optimization and solvers.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Panniantong/Agent-Reach</a></strong> ★127,842 · +1,913/day · ▲4.2x · day 7 — A single CLI that lets an AI agent read and search Twitter, Reddit, YouTube, GitHub and more without API fees.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener">opendatalab/MinerU</a></strong> ★87,735 · +963/day · day 2 — Converts PDFs and Office documents into LLM-ready markdown or JSON for agentic workflows.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/sergebulaev/linkedin-skills" target="_blank" rel="noopener">sergebulaev/linkedin-skills</a></strong> ★8,450 · +675/day · day 2 — Twelve Claude Code and Codex skills for writing LinkedIn posts and comments and analysing your feed from the terminal.</div></div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge</a></strong> ★11,854 · +1,492/day · day 4 — Agent skills that turn a request into 2D game art, including characters, maps and browser-playable games.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></strong> ★29,117 · +1,546/day · ▲1.6x · day 8 — An autonomous hacking agent for red-team work.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">Thysrael/Horizon</a></strong> ★23,206 · +1,853/day · ▲9.6x · day 5 — A personal AI news radar that filters noise into signal.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener">thisnick/agent-wechat</a></strong> ★4,631 · +841/day · day 2 — An open-source WeChat client alternative with CLI and API access for AI agents.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">shinyobjectz/raea</a></strong> ★6,977 · +222/day — Render Anything Engine: describe videos, motion graphics, 3D or games to your AI and render them locally as React/TypeScript.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener">infiniflow/ragflow</a></strong> ★96,353 · +273/day — A RAG engine that has grown into agent-native context infrastructure.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Panniantong/Agent-Reach</a></strong> ★129,452 · +2,232/day · ▲4.8x · day 8 — A single CLI that lets agents read and search Twitter, Reddit, YouTube, GitHub and more with no API fees.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></strong> ★359,945 · +1,073/day · day 24 — A collection of agent skills from the author&#39;s own .agents directory.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">pbakaus/impeccable</a></strong> ★132,420 · +528/day · day 14 — A design vocabulary for steering and reviewing coding agents, aimed at catching AI slop before it ships.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/HeyPuter/everything" target="_blank" rel="noopener">HeyPuter/everything</a></strong> ★16,299 · +2,380/day — An effort to rebuild and open-source the world&#39;s software from scratch.</div></div>
 </section>
     <footer>
       <div class="footer-left">AI Digest &middot; Daily Briefing</div>
       <div class="footer-right">
-        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0404</span>
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0430</span>
       </div>
     </footer>
   </div>
