@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Digest — 2026-12-30</title>
+  <title>AI Digest — 2026-12-31</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -327,59 +327,58 @@
   <div class="masthead">
     <p class="masthead-kicker">Daily AI Intelligence</p>
     <h1 class="masthead-title">AI Digest</h1>
-    <p class="masthead-date">Wednesday, 30 December 2026</p>
+    <p class="masthead-date">Thursday, 31 December 2026</p>
   </div>
   <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
   <div class="wrapper">
     <div class="tldr-block">
       <span class="tldr-label">TL;DR</span>
-      <p>A new study shows that single before/after benchmark runs mislabel 52-73% of do-nothing agent changes as gains or losses, so prompt and tool tweaks need repeated runs. Another paper finds that short, tailored in-context lessons cut generated tokens by 15-39%. Meanwhile, Hacker News is dominated by Claude privacy complaints, but the sources are headlines only.</p>
+      <p>Google disclosed a Christmas break-in at a Gemini test environment, and it hasn&#39;t said whether model weights were taken. Separately, developers are reporting that Anthropic&#39;s Claude Desktop collects extensive device fingerprints and that Opus 5.6 no longer supports zero data retention by default, which matters if you work under client no-storage contracts. A new benchmark shows small models are poor at telling you when an agent should stop.</p>
     </div>
     <section class="section" id="general-ai-developments">
   <div class="section-header">
     <span class="section-number">01</span>
     <h2 class="section-title">General AI Developments</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed" target="_blank" rel="noopener">UK jobs being &#39;devoured&#39; by AI</a></div><div class="entry-body">Reed reports graduate job ads down almost 80% in four years (180,000 to 40,000), with programming and data entry hit hardest. Entry-level roles are affected first.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://latent.space/p/ainews-gemini-4-breach/" target="_blank" rel="noopener">AI Engineer Europe: the Major Themes of 2027</a></div><div class="entry-body">Google says an attacker exploited an employee credential to reach an isolated Gemini test environment on Dec 24–25 and copy code from Gemini 4 Hydrogen and Carbon, and Alphabet filed an 8-K calling it material. Google hasn&#39;t said whether trained weights were taken, and the viral torrent screenshots appear to be hoaxes.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/30/helen-toner/" target="_blank" rel="noopener">Quoting Helen Toner</a></div><div class="entry-body">Toner says Google&#39;s vague wording suggests the weights may have been taken, which would be the first known case at a leading AI company, and urges Google to clarify immediately.</div></div>
 </section>
 <section class="section" id="engineering-ai-workflows">
   <div class="section-header">
     <span class="section-number">02</span>
     <h2 class="section-title">Engineering &amp; AI Workflows</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.45641" target="_blank" rel="noopener">Did My Change Break the Agent? How Often Single-Run Testing Gets It Wrong</a></div><div class="entry-body">Across 28,500 graded conversations, a single before/after run called 52-73% of no-op changes a gain or loss, and totals-based tests miss regressions confined to one task type. Run repeated trials and test per task type when changing prompts, tools, or models.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.45628" target="_blank" rel="noopener">Presentation Moves the Judge, and Obscurity Is Not Novelty: Preregistered Tests of Language-Model Novelty Judges</a></div><div class="entry-body">Adding an invented two-decimal value and confidence interval raised the share of claims judged novel from 0.60 to 0.95. Only 7 of 60 model-written passages were fully supported by their search results, so be wary of LLM judges and citation claims in review.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.45639" target="_blank" rel="noopener">A Framework for Prompt Optimization and Translation Across Foundation Models</a></div><div class="entry-body">Automated prompt translation matched expert prompts while cutting manual iteration by 97%. Semantic instructions transfer between models, but schema enforcement and provider-specific formatting need re-tuning, which is useful when switching models.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.45621" target="_blank" rel="noopener">Context-Slot Priors in AI Source Selection for AEO and GEO: Controlled Measurements on One Model</a></div><div class="entry-body">On one model, the first-slot source was cited in 49% of answers versus 10% for the last slot, with identical content. Put the most important context first, though this is a single-model result.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.47438" target="_blank" rel="noopener">SignoffBench: What Do LLM Agents Say When They Ask for Approval?</a></div><div class="entry-body">Across 19 deployed products, approval prompts explain what an action does but never ask about problems encountered. Small models request approval in 45% of cases that should be stopped, and frontier models usually flag the problem. Worth knowing before you rely on an agent&#39;s summary as your review signal, especially with cheaper models.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/" target="_blank" rel="noopener">Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open</a></div><div class="entry-body">The Twitter recap reports data-handling issues in Claude tooling: device fingerprinting in Claude Desktop, an HTTPS-inspecting proxy in Claude Chat&#39;s code sandbox that reportedly exposes credentials such as AWS tokens even on Enterprise, and ZDR being pulled from Opus 5.6. These are community reports rather than confirmed by Anthropic. Avoid putting secrets in sandboxes, and check your retention terms before adopting Opus 5.6.</div></div>
 </section>
 <section class="section" id="token-saving-techniques">
   <div class="section-header">
     <span class="section-number">03</span>
     <h2 class="section-title">Token Saving Techniques</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.45520" target="_blank" rel="noopener">Gifted Education for Capable LLMs: What Sparse Teaching Improves When Every Answer Is Right</a></div><div class="entry-body">A lesson of about 321 prompt tokens cut generated tokens by 22.7% and latency by 22.5%. Tailoring lessons per model and topic saved 15-39% overall, while overly broad guidance cost more than it saved.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.45573" target="_blank" rel="noopener">BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression</a></div><div class="entry-body">Per-request KV-cache budgets with a calibrated risk limit use 38.9% of the full cache on LongBench. A fixed-budget policy under the same limit needs 2.3x as much. This is mainly relevant to those self-hosting inference.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.47496" target="_blank" rel="noopener">Answer Every Label at Once: One-Pass Multi-Label Classification with a Pre-Filled Answer Sheet</a></div><div class="entry-body">Instead of one prompt per label, list the labels once and pre-fill &quot;label: no&quot; lines, then read the &quot;yes&quot; probability at each colon in a single forward pass. This matched per-label prompting and scored better at 567 labels (macro AUC .900 vs .868) with 2.3x fewer tokens. It needs access to token probabilities, so it applies mostly to self-hosted models.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.47363" target="_blank" rel="noopener">ATLAS - Actionable Topic Learning At Scale: Distilling LLM Expertise into Actionable Insights</a></div><div class="entry-body">Use an LLM to label a sample, then distill that into a small T5 classifier. Inference is 71–213x cheaper than labeling every document with an LLM, and results are deterministic. The cheap-model gain is solid, but the judge-model improvement was smaller, about 10 points, and didn&#39;t appear in every run.</div></div>
 </section>
 <section class="section" id="github-trending">
   <div class="section-header">
     <span class="section-number">04</span>
     <h2 class="section-title">GitHub Trending</h2>
   </div>
-  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge</a></strong> ★14,145 · +2,086/day · day 5 — Agent skills that turn a request into 2D game art, characters, maps, and browser-playable games.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></strong> ★31,151 · +2,508/day · ▲2.5x · day 9 — An autonomous hacking agent for red-team work.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">Thysrael/Horizon</a></strong> ★24,317 · +1,197/day · ▲5.7x · day 6 — A personal AI news radar that filters noise from the news you follow.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener">thisnick/agent-wechat</a></strong> ★5,676 · +1,877/day · day 3 — A Rust WeChat agent project that is currently marked as paused.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">shinyobjectz/raea</a></strong> ★8,583 · +295/day · day 2 — Render Anything Engine: tell an AI what to make and get videos, motion graphics, 3D, and games rendered on your own GPU.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener">infiniflow/ragflow</a></strong> ★96,967 · +280/day · day 2 — A RAG engine that has grown into an agent-native context infrastructure.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Panniantong/Agent-Reach</a></strong> ★130,930 · +1,676/day · ▲3.5x · day 9 — A CLI that lets AI agents read and search Twitter, Reddit, YouTube, GitHub, and more with no API fees.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></strong> ★361,555 · +1,134/day · day 25 — A collection of agent skills drawn from the author&#39;s own .agents directory.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">pbakaus/impeccable</a></strong> ★133,430 · +561/day · day 15 — A design vocabulary for coding agents, with critique and audit commands to catch AI slop before it ships.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/HeyPuter/everything" target="_blank" rel="noopener">HeyPuter/everything</a></strong> ★18,441 · +692/day · day 2 — A project to rebuild and open-source the world&#39;s software from scratch.</div></div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">cursor/plugins</a></strong> ★33,573 · +2,574/day · ▲9.6x · day 23 — Cursor plugin specification and official plugins.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge</a></strong> ★15,399 · +2,326/day · day 6 — Agent skills that turn a request into 2D game art, from characters and maps to browser-playable games.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></strong> ★362,978 · +1,689/day · ▲1.7x · day 25 — A collection of agent skills pulled from the author&#39;s own .agents directory.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/OpenBMB/VoxCPM" target="_blank" rel="noopener">OpenBMB/VoxCPM</a></strong> ★47,054 · +495/day · ▲5.1x · day 2 — Tokenizer-free multilingual text-to-speech with voice design and cloning.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">pbakaus/impeccable</a></strong> ★134,408 · +1,065/day · ▲1.6x · day 16 — A design vocabulary for steering and reviewing coding agents&#39; output, aimed at catching AI slop before it ships.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></strong> ★32,667 · +2,052/day · ▲2.0x · day 10 — An autonomous hacking agent for red-team work.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener">infiniflow/ragflow</a></strong> ★97,428 · +635/day · day 3 — A RAG engine positioned as agent-native context infrastructure.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/thisnick/agent-wechat" target="_blank" rel="noopener">thisnick/agent-wechat</a></strong> ★5,835 · +1,024/day · day 4 — An agent integration for WeChat; the repo is currently marked as paused.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">coreyhaines31/marketingskills</a></strong> ★70,251 · +313/day · ▲1.6x · day 4 — Marketing skills for Claude Code and other agents, covering CRO, copywriting, SEO and analytics.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener">opendatalab/MinerU</a></strong> ★90,153 · +403/day · day 3 — Converts PDFs and Office documents into LLM-ready markdown or JSON for agent workflows.</div></div>
 </section>
     <footer>
       <div class="footer-left">AI Digest &middot; Daily Briefing</div>
       <div class="footer-right">
-        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0513</span>
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0470</span>
       </div>
     </footer>
   </div>
