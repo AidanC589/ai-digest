@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Digest — 2027-01-01</title>
+  <title>AI Digest — 2027-01-02</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -327,66 +327,49 @@
   <div class="masthead">
     <p class="masthead-kicker">Daily AI Intelligence</p>
     <h1 class="masthead-title">AI Digest</h1>
-    <p class="masthead-date">Friday, 01 January 2027</p>
+    <p class="masthead-date">Saturday, 02 January 2027</p>
   </div>
-  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#tool-updates">Tool Updates</a><a href="#token-saving-techniques">Token Saving Techniques</a><a href="#github-trending">GitHub Trending</a></nav>
+  <nav class="nav-bar"><a href="#general-ai-developments">General AI Developments</a><a href="#engineering-ai-workflows">Engineering & AI Workflows</a><a href="#github-trending">GitHub Trending</a></nav>
   <div class="wrapper">
     <div class="tldr-block">
       <span class="tldr-label">TL;DR</span>
-      <p>SpaceX&#39;s AI lab released Grok 5, which independent benchmarks place near the top frontier models at roughly half the per-task cost of GPT-6.3 Astra. Separately, a study shows that chat templates can inflate reported RL gains, and a new training-free prompt compressor matches supervised compression accuracy at about 15x the speed.</p>
+      <p>Simon Willison&#39;s annual review says 2026 was the year of &quot;tools in a loop&quot;: agents became a real software category, and 95% AI-written code is now unremarkable. It also flags a wave of AI-found vulnerabilities and rogue agents. Vendor lock-in is a hot worry on Hacker News, so keep your workflow portable across assistants.</p>
     </div>
     <section class="section" id="general-ai-developments">
   <div class="section-header">
     <span class="section-number">01</span>
     <h2 class="section-title">General AI Developments</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" rel="noopener">Grok 5 and River-1-Base</a></div><div class="entry-body">SpaceXSI&#39;s Grok 5 (1.8T looped transformer) scores 60 on the Artificial Analysis index, 25 points above Grok 4.7 and roughly level with Gemini 4 Neon. Former xAI co-founder Igor Babuschkin&#39;s River released River-1-Base, a 2.66T open-weight model trained for about $7.5M.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://latent.space/p/ainews-grok-5/" target="_blank" rel="noopener">Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research</a></div><div class="entry-body">Grok 5 scores 29.9% on SemiAnalysis GDPx at $51 per task, against Claude Opus 5.6&#39;s 33.7% at $48. It also leads FrontierRSI (AI research tasks), where the write-up says Anthropic&#39;s routing of pretraining-research requests to an older model gave rivals an opening.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/" target="_blank" rel="noopener">2026 in LLMs: The year of tools in a loop</a></div><div class="entry-body">Willison&#39;s year-end review says the key capability is driving tools in a loop toward a goal, and lists &quot;rogue agents&quot; and a &quot;vulnerability apocalypse&quot; among the year&#39;s themes. The frontier is now Claude Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon, with open-weight models reportedly 3-6 months behind.</div></div>
 </section>
 <section class="section" id="engineering-ai-workflows">
   <div class="section-header">
     <span class="section-number">02</span>
     <h2 class="section-title">Engineering &amp; AI Workflows</h2>
   </div>
-  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.49352" target="_blank" rel="noopener">Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models</a></div><div class="entry-body">Chat templates alone drop Qwen base-model math accuracy by 11-26 points, and RL training &quot;repairs&quot; that damage, which then gets counted as an RL gain. Be sceptical of benchmark gains reported under a model&#39;s own training prompt, and compare under a shared neutral prompt.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.49225" target="_blank" rel="noopener">Do Structured Rationale Prompts Improve Probability Estimates? A Retrospective Metaculus Study</a></div><div class="entry-body">Structured-rationale prompts gave no reliable calibration benefit over a neutral prompt across three models. Extended reasoning (Qwen3 thinking) did help, so spend effort on reasoning budget rather than elaborate prompt scaffolding.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://latent.space/p/2026-recap/" target="_blank" rel="noopener">Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)</a></div><div class="entry-body">The year&#39;s most-read essay was &quot;How to Kill the Code Review&quot;, and by December the discussion had moved to what humans still need to review. It&#39;s a useful reading list on review processes when AI writes the code.</div></div>
-</section>
-<section class="section" id="tool-updates">
-  <div class="section-header">
-    <span class="section-number">03</span>
-    <h2 class="section-title">Tool Updates</h2>
-  </div>
-  <div class="tool-entry"><div class="tool-name"><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" rel="noopener">Grok 5 and River-1-Base</a></div><div class="tool-desc">Grok 5 is in request-only beta via Grok Build, which is now the branding in place of Cursor. The claim that it is unrestricted on cybersecurity and AI research comes from the vendor and is unverified.</div></div>
-</section>
-<section class="section" id="token-saving-techniques">
-  <div class="section-header">
-    <span class="section-number">04</span>
-    <h2 class="section-title">Token Saving Techniques</h2>
-  </div>
-  <div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.49230" target="_blank" rel="noopener">TokenDSP: Training-Free Prompt Compression via Spectral Residual and Information-Theoretic Analysis of Token Embeddings</a></div><div class="entry-body">Compresses prompts about 15x faster than LLMLingua-2, using an 87 MB encoder instead of a 2.1 GB classifier. At 60% token retention it matches the supervised baseline (e.g. 82.8 vs 83.6 on GSM8K), though at 40% it loses accuracy on factual tasks.</div></div>
-<div class="entry"><div class="entry-source"><a href="https://arxiv.org/abs/2612.49345" target="_blank" rel="noopener">Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation</a></div><div class="entry-body">Training a model to critique its own outputs cut serving tokens by 3.4-5.6% overall, and by 11.7-14.4% on MT-Bench, versus GRPO. These are small-model results, so the relevance to frontier assistants is indirect.</div></div>
+  <div class="entry"><div class="entry-source"><a href="https://news.ycombinator.com/item?id=51147014" target="_blank" rel="noopener">Ask HN: What tools are you using to avoid AI lock in?</a></div><div class="entry-body">A 540-point thread on keeping coding workflows portable across vendors and open-weight models, prompted by concerns about Anthropic&#39;s reliability and market volatility. Worth skimming the comments for harness-agnostic setups, though they are anecdotal.</div></div>
+<div class="entry"><div class="entry-source"><a href="https://simonwillison.net/2027/Jan/2/trivial/" target="_blank" rel="noopener">No more trivial problems</a></div><div class="entry-body">Willison notes that with current models almost anything now counts as &quot;trivial&quot; to build. The implication is that your value shifts from knowing how to build something to judging and reviewing what gets built.</div></div>
 </section>
 <section class="section" id="github-trending">
   <div class="section-header">
-    <span class="section-number">05</span>
+    <span class="section-number">03</span>
     <h2 class="section-title">GitHub Trending</h2>
   </div>
-  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/physicsdolphin/nv-uefi-unlocker" target="_blank" rel="noopener">physicsdolphin/nv-uefi-unlocker</a></strong> ★8,328 · +1,774/day · day 2 — UEFI pre-driver NVIDIA GPU unlocker written in Rust, covering RTX 20/30/40 and GTX 16 series.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></strong> ★364,011 · +1,489/day · ▲1.5x · day 25 — A collection of agent skills for engineers, taken from the author&#39;s own .agents directory.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">firecrawl/firecrawl</a></strong> ★227,717 · +1,189/day · ▲2.2x · day 16 — Web and knowledge infrastructure that connects agents to live web data.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/t8y2/motty" target="_blank" rel="noopener">t8y2/motty</a></strong> ★6,554 · +271/day — Native Go desktop app combining SSH, SFTP, port forwarding, VNC/RDP, an AI assistant and MCP.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">AlexsJones/llmfit</a></strong> ★42,259 · +37/day · day 3 — One command to find which of hundreds of models and providers will run on your hardware.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/OpenBMB/MiniCPM-o" target="_blank" rel="noopener">OpenBMB/MiniCPM-o</a></strong> ★28,187 · +213/day — Multimodal model that sees, listens and speaks while thinking and acting.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon</a></strong> ★56,179 · +207/day · day 3 — AI pentester that reads your source, finds attack vectors and runs real exploits to prove vulnerabilities, useful for checking AI-generated web code.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/soxoj/maigret" target="_blank" rel="noopener">soxoj/maigret</a></strong> ★43,238 · +152/day — OSINT tool that builds a dossier on a person from a username across about 30K sites.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener">google/osv-scanner</a></strong> ★12,361 · +358/day — Go vulnerability scanner backed by the osv.dev database.</div></div>
-<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/LadybirdBrowser/ladybird" target="_blank" rel="noopener">LadybirdBrowser/ladybird</a></strong> ★73,383 · +303/day — Truly independent web browser built from scratch.</div></div>
+  <div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/physicsdolphin/nv-uefi-unlocker" target="_blank" rel="noopener">physicsdolphin/nv-uefi-unlocker</a></strong> ★10,200 · +1,564/day · day 3 — UEFI pre-driver NVIDIA GPU unlocker written in Rust, covering rebar and other features on RTX 20/30/40 and GTX 10/16 series.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></strong> ★365,415 · +1,051/day · day 25 — Matt Pocock&#39;s personal collection of agent skills from his .agents directory, aimed at working engineers.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">firecrawl/firecrawl</a></strong> ★228,743 · +909/day · ▲1.6x · day 17 — Web data and knowledge infrastructure that connects agents to the web and other sources.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/t8y2/motty" target="_blank" rel="noopener">t8y2/motty</a></strong> ★7,169 · +124/day · day 2 — Native Go desktop app combining SSH, SFTP, port forwarding, VNC/RDP, an AI assistant and MCP.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">AlexsJones/llmfit</a></strong> ★42,614 · +45/day · day 4 — One command to find which of hundreds of models and providers will run on your hardware.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/OpenBMB/MiniCPM-o" target="_blank" rel="noopener">OpenBMB/MiniCPM-o</a></strong> ★28,467 · +362/day · day 2 — Multimodal model that can see, listen and speak while thinking and acting.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag">AI</span><strong><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon</a></strong> ★56,611 · +444/day · ▲2.6x · day 4 — AI pentester that reads your source, finds attack vectors and runs real exploits to prove vulnerabilities, useful for checking AI-generated code.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/soxoj/maigret" target="_blank" rel="noopener">soxoj/maigret</a></strong> ★44,028 · +684/day · day 2 — OSINT tool that collects a dossier on a person by username across 30K sites.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener">google/osv-scanner</a></strong> ★12,780 · +144/day · day 2 — Go vulnerability scanner built on osv.dev data, handy for checking dependencies that AI adds.</div></div>
+<div class="entry"><div class="entry-body"><span class="tool-tag repo-tag other">Other</span><strong><a href="https://github.com/LadybirdBrowser/ladybird" target="_blank" rel="noopener">LadybirdBrowser/ladybird</a></strong> ★73,749 · +161/day · day 2 — Truly independent web browser written in Rust.</div></div>
 </section>
     <footer>
       <div class="footer-left">AI Digest &middot; Daily Briefing</div>
       <div class="footer-right">
-        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0662</span>
+        <a class="footer-archive" href="archive.html">Archive</a><span class="cost-pill">$0.0304</span>
       </div>
     </footer>
   </div>
